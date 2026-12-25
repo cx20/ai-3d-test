@@ -1,11 +1,19 @@
 ## ChatGPT GPT-6.3 Astra + Babylon.js
 
-[![🐱 Emoji Cat](screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/html/index.html)
+### 🐱 同じプロンプトで生成した5例
 
-[サンプルを開く](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/html/index.html) · [ソースコード](html/index.js)
+画像をクリックすると各回の3Dモデルが開きます。ドラッグで回転、ホイールやピンチで拡大・縮小できます。
 
-ドラッグで回転し、ホイールやピンチで拡大・縮小できます。
-[Babylon.js Playground](https://playground.babylonjs.com/) では、JavaScript エディターの内容を [index.js](html/index.js) の全文に置き換えて実行してください。
+| No.01 | No.02 | No.03 | No.04 | No.05 |
+| :---: | :---: | :---: | :---: | :---: |
+| [![No.01](history/01/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/history/01/html/index.html) | [![No.02](history/02/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/history/02/html/index.html) | [![No.03](history/03/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/history/03/html/index.html) | [![No.04](history/04/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/history/04/html/index.html) | [![No.05](history/05/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/emoji_cat/history/05/html/index.html) |
+| [No.01 のコード](history/01/html/index.js) | [No.02 のコード](history/02/html/index.js) | [No.03 のコード](history/03/html/index.js) | [No.04 のコード](history/04/html/index.js) | [No.05 のコード](history/05/html/index.js) |
+
+No.01 は初回に耳や額の形を調整した作品です。No.02〜05 は同じ会話内で共通のプロンプトに沿って個別に生成し、縦長画面の画角とズーム操作を調整しました。各画像は Chrome で初期表示を 256 × 256 px で撮影しています。
+
+額を見ると、No.01 は頂点カラーで縞を描き、No.03 は縞がほぼ顔に埋まり、No.05 はチューブで縞が盛り上がっています。No.02 と No.04 はひげが直線か曲線かで表情が変わります。
+
+[Babylon.js Playground](https://playground.babylonjs.com/) では、JavaScript エディターの内容を各回の `index.js` の全文に置き換えて実行してください。
 
 ### ChatGPT Prompt
 
@@ -20,7 +28,7 @@ Babylon.jsの基本meshを用いて{絵文字}を3Dで表現するサンプル�
 3D表現してほしい{絵文字}は🐱です。
 ```
 
-### 🐱 の特徴と3Dでの表現
+### No.01 の特徴と3Dでの表現
 
 | 部位 | 形と色 | Babylon.js での表現 |
 | --- | --- | --- |
