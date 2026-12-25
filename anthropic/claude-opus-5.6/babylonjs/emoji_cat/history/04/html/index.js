@@ -26,6 +26,9 @@ const createScene = function (engine, canvas) {
     const key = new BABYLON.DirectionalLight("key", new Vector3(0.8, -0.8, 1), scene);
     key.position.set(-4, 4, -5);
     key.intensity = 0.38;
+    // 影の奥行きの範囲をモデルの周辺に絞る。初期値のままでは広すぎて影が出ない。
+    key.shadowMinZ = 1;
+    key.shadowMaxZ = 16;
     const back = new BABYLON.DirectionalLight("back", new Vector3(-0.6, -0.2, -1), scene);
     back.intensity = 0.24;
 
