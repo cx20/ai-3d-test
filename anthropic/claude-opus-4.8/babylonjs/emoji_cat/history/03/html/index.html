@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🐱 Emoji Cat No.3 | Claude Opus 4.8 + Babylon.js</title>
+    <style>
+        html, body, canvas {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            display: block;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="renderCanvas" aria-label="ネコの絵文字の3Dモデル。ドラッグで回転、ホイールやピンチで拡大・縮小できます。"></canvas>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script type="module">
+        import createScene from "./index.js";
+        const canvas = document.getElementById("renderCanvas");
+        const engine = new BABYLON.Engine(canvas, true, {}, true);
+        const scene = createScene(engine, canvas);
+        engine.runRenderLoop(() => scene.render());
+        window.addEventListener("resize", () => engine.resize());
+    </script>
+</body>
+</html>
