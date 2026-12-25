@@ -12,6 +12,18 @@
 </tr>
 </table>
 
+### ChatGPT GPT-6.3 Astra + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/01/html/index.html" title="[Babylon.js][ChatGPT][GPT-6.3 Astra] Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/02/html/index.html" title="[Babylon.js][ChatGPT][GPT-6.3 Astra] Cat No.2" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/02/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/03/html/index.html" title="[Babylon.js][ChatGPT][GPT-6.3 Astra] Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/03/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/04/html/index.html" title="[Babylon.js][ChatGPT][GPT-6.3 Astra] Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/04/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/05/html/index.html" title="[Babylon.js][ChatGPT][GPT-6.3 Astra] Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-6.3-astra/babylonjs/cat/history/05/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Claude Opus 5.6 + Babylon.js
 
 <table>
