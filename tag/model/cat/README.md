@@ -92,6 +92,14 @@
 </tr>
 </table>
 
+### Claude Opus 4.8 + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/cat/history/01/html/index.html" title="[three.js][Claude Opus 4.8] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Grok 4.7 + Babylon.js
 
 <table>
