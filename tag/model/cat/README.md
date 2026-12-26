@@ -115,3 +115,11 @@
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-auto/threejs/cat/history/01/html/index.html" title="[three.js][Gemini (Auto)] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-auto/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Gemini (Auto) Cat No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Gemini 4 Neon + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/01/html/index.html" title="[three.js][Gemini 4 Neon] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
