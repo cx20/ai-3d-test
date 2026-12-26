@@ -36,6 +36,18 @@
 </tr>
 </table>
 
+### GPT-5.6 Luna + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/01/html/index.html" title="[three.js][GPT-5.6 Luna] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/01/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Snowman No.1 · 月夜の雪だるま" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/02/html/index.html" title="[three.js][GPT-5.6 Luna] Snowman No.2"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/02/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Snowman No.2 · 夕焼けカフェ" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/03/html/index.html" title="[three.js][GPT-5.6 Luna] Snowman No.3"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/03/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Snowman No.3 · 星の魔法使い" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/04/html/index.html" title="[three.js][GPT-5.6 Luna] Snowman No.4"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/04/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Snowman No.4 · 森のランタン番" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/05/html/index.html" title="[three.js][GPT-5.6 Luna] Snowman No.5"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/snowman/history/05/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Snowman No.5 · プレゼント・パレード" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-4 + Babylon.js
 
 <table>

@@ -36,6 +36,18 @@
 </tr>
 </table>
 
+### GPT-5.6 Luna + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/01/html/index.html" title="[three.js][GPT-5.6 Luna] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.1 · まんまるの瞳" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/02/html/index.html" title="[three.js][GPT-5.6 Luna] Emoji Cat No.2"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/02/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.2 · おやすみ" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/03/html/index.html" title="[three.js][GPT-5.6 Luna] Emoji Cat No.3"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/03/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.3 · ウインク" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/04/html/index.html" title="[three.js][GPT-5.6 Luna] Emoji Cat No.4"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/04/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.4 · ぱっと開いた口" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/05/html/index.html" title="[three.js][GPT-5.6 Luna] Emoji Cat No.5"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/threejs/emoji_cat/history/05/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.5 · 紫の丸眼鏡" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### o3-mini-high + Babylon.js
 
 <table>
