@@ -137,6 +137,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/01/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/02/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.2"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/02/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/03/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.3"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/03/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/04/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.4"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/04/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/05/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.5"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/05/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
@@ -145,6 +149,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/01/html/index.html" title="[three.js][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/02/html/index.html" title="[three.js][Grok 4.7] Cat No.2"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/02/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/03/html/index.html" title="[three.js][Grok 4.7] Cat No.3"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/03/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/04/html/index.html" title="[three.js][Grok 4.7] Cat No.4"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/04/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/05/html/index.html" title="[three.js][Grok 4.7] Cat No.5"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/05/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
