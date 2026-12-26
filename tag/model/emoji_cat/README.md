@@ -12,6 +12,30 @@
 </tr>
 </table>
 
+### ChatGPT GPT-5.6 Luna + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][ChatGPT][GPT-5.6 Luna] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/02/html/index.html" title="[Babylon.js][ChatGPT][GPT-5.6 Luna] Emoji Cat No.2"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/02/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/03/html/index.html" title="[Babylon.js][ChatGPT][GPT-5.6 Luna] Emoji Cat No.3"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/03/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/04/html/index.html" title="[Babylon.js][ChatGPT][GPT-5.6 Luna] Emoji Cat No.4"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/04/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/05/html/index.html" title="[Babylon.js][ChatGPT][GPT-5.6 Luna] Emoji Cat No.5"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-5.6-luna/babylonjs/emoji_cat/history/05/screenshot/screenshot.jpg" alt="GPT-5.6 Luna Emoji Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### ChatGPT o3-mini-high + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/chatgpt-o3-mini-high/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][ChatGPT][o3-mini-high] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/openai/chatgpt-o3-mini-high/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
+
 ### ChatGPT GPT-4 + Babylon.js
 
 <table>
@@ -48,6 +72,18 @@
 </tr>
 </table>
 
+### Claude Opus 4.8 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Emoji Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/02/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Emoji Cat No.2" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/02/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Emoji Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/03/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Emoji Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/03/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Emoji Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/04/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Emoji Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/04/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Emoji Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/05/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Emoji Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/emoji_cat/history/05/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Emoji Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Claude3 Opus + Babylon.js
 
 <table>
@@ -57,5 +93,17 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/03/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/03/screenshot/screenshot.jpg" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/04/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/04/screenshot/screenshot.jpg" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/05/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/05/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok3 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok3/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Grok3] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/xai/grok3/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </table>
