@@ -96,6 +96,14 @@
 </tr>
 </table>
 
+### Grok 4.7 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Grok 4.7] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Emoji Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Grok 3 + Babylon.js
 
 <table>
