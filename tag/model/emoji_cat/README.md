@@ -128,6 +128,14 @@
 </tr>
 </table>
 
+### Grok 4.7 + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/emoji_cat/history/01/html/index.html" title="[three.js][Grok 4.7] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Emoji Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Grok 3 + Babylon.js
 
 <table>
@@ -153,5 +161,13 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-auto/threejs/emoji_cat/history/01/html/index.html" title="[three.js][Gemini (Auto)] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-auto/threejs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Gemini (Auto) Emoji Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/emoji_cat/history/01/html/index.html" title="[three.js][Gemini 4 Neon] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Emoji Cat No.1" width="160" height="160"></a></td>
 </tr>
 </table>
