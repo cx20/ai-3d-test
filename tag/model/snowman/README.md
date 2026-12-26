@@ -153,3 +153,11 @@
 <td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/snowman/history/01/html/index.html" title="[Babylon.js][Grok 4.7] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/snowman/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Snowman No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Gemini (Auto) + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/snowman/history/01/html/index.html" title="[Babylon.js][Gemini (Auto)] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/snowman/history/01/screenshot/screenshot.jpg" alt="Gemini (Auto) Snowman No.1" width="160" height="160"></a></td>
+</tr>
+</table>
