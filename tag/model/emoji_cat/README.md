@@ -88,11 +88,11 @@
 
 <table>
 <tr>
-<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
-<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/02/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.2" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/02/screenshot/screenshot.jpg" width="160" height="160"></a></td>
-<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/03/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/03/screenshot/screenshot.jpg" width="160" height="160"></a></td>
-<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/04/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/04/screenshot/screenshot.jpg" width="160" height="160"></a></td>
-<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/05/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude3-opus/babylonjs/emoji_cat/history/05/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/02/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.2" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/02/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/03/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/03/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/04/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/04/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/05/html/index.html" title="[Babylon.js][Claude3][Opus] Emoji Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/emoji_cat/history/05/screenshot/screenshot.jpg" width="160" height="160"></a></td>
 </tr>
 </table>
 
@@ -100,7 +100,7 @@
 
 <table>
 <tr>
-<td><a href="https://cx20.github.io/ai-3d-test/xai/grok3/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Grok3] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/xai/grok3/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-3/babylonjs/emoji_cat/history/01/html/index.html" title="[Babylon.js][Grok3] Emoji Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/xai/grok-3/babylonjs/emoji_cat/history/01/screenshot/screenshot.jpg" width="160" height="160"></a></td>
 <td></td>
 <td></td>
 <td></td>
