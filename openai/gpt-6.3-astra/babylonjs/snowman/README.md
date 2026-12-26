@@ -1,4 +1,4 @@
-## ChatGPT GPT-6.3 Astra + Babylon.js
+## GPT-6.3 Astra + Babylon.js
 
 ### ⛄ 同じプロンプトで作った雪だるま5例
 
