@@ -1,6 +1,6 @@
-﻿## Grok3 + Babylon.js
+﻿## Grok 3 + Babylon.js
 
-### Grok3 Prompt
+### Grok 3 Prompt
 
 ```
 Babylon.jsの基本meshを用いて{絵文字}を3Dで表現するサンプルを教えてください。

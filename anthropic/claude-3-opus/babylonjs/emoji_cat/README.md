@@ -1,6 +1,6 @@
-﻿## Claude3 Opus + Babylon.js
+﻿## Claude 3 Opus + Babylon.js
 
-### Claude3 Prompt
+### Claude 3 Prompt
 
 ```
 Babylon.jsの基本meshを用いて{絵文字}を3Dで表現するサンプルを教えてください。
