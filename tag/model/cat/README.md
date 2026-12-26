@@ -12,6 +12,18 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/01/html/index.html" title="[three.js][GPT-6.3 Astra] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.1 · 鈴を鳴らして" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/02/html/index.html" title="[three.js][GPT-6.3 Astra] Cat No.2"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/02/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.2 · 毛糸玉にロックオン" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/03/html/index.html" title="[three.js][GPT-6.3 Astra] Cat No.3"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/03/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.3 · お星さまとお昼寝" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/04/html/index.html" title="[three.js][GPT-6.3 Astra] Cat No.4"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/04/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.4 · ちょうちょ、つかまえた？" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/05/html/index.html" title="[three.js][GPT-6.3 Astra] Cat No.5"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/threejs/cat/history/05/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Cat No.5 · チェリーラテ" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-5.6 Luna + Babylon.js
 
 <table>
