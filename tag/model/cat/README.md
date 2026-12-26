@@ -92,6 +92,14 @@
 </tr>
 </table>
 
+### Grok 4.7 + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/01/html/index.html" title="[three.js][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Gemini (Auto) + Babylon.js
 
 <table>
