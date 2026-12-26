@@ -59,3 +59,11 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/05/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/05/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.5" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Grok 4.7 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/01/html/index.html" title="[Babylon.js][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
