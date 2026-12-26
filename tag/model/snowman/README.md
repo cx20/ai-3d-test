@@ -139,6 +139,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/01/html/index.html" title="[three.js][Claude Opus 5.6] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/02/html/index.html" title="[three.js][Claude Opus 5.6] Snowman No.2"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/02/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/03/html/index.html" title="[three.js][Claude Opus 5.6] Snowman No.3"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/03/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/04/html/index.html" title="[three.js][Claude Opus 5.6] Snowman No.4"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/04/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/05/html/index.html" title="[three.js][Claude Opus 5.6] Snowman No.5"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/snowman/history/05/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
@@ -159,6 +163,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/01/html/index.html" title="[three.js][Claude Opus 4.8] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Snowman No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/02/html/index.html" title="[three.js][Claude Opus 4.8] Snowman No.2"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/02/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Snowman No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/03/html/index.html" title="[three.js][Claude Opus 4.8] Snowman No.3"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/03/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Snowman No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/04/html/index.html" title="[three.js][Claude Opus 4.8] Snowman No.4"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/04/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Snowman No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/05/html/index.html" title="[three.js][Claude Opus 4.8] Snowman No.5"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/threejs/snowman/history/05/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Snowman No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
@@ -167,6 +175,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/01/html/index.html" title="[Babylon.js][Claude 3 Opus] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/01/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/02/html/index.html" title="[Babylon.js][Claude 3 Opus] Snowman No.2"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/02/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/03/html/index.html" title="[Babylon.js][Claude 3 Opus] Snowman No.3"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/03/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/04/html/index.html" title="[Babylon.js][Claude 3 Opus] Snowman No.4"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/04/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/05/html/index.html" title="[Babylon.js][Claude 3 Opus] Snowman No.5"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/babylonjs/snowman/history/05/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
@@ -175,6 +187,10 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/01/html/index.html" title="[three.js][Claude 3 Opus] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/01/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/02/html/index.html" title="[three.js][Claude 3 Opus] Snowman No.2"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/02/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/03/html/index.html" title="[three.js][Claude 3 Opus] Snowman No.3"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/03/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/04/html/index.html" title="[three.js][Claude 3 Opus] Snowman No.4"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/04/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/05/html/index.html" title="[three.js][Claude 3 Opus] Snowman No.5"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/snowman/history/05/screenshot/screenshot.jpg" alt="Claude 3 Opus Snowman No.5" width="160" height="160"></a></td>
 </tr>
 </table>
 
