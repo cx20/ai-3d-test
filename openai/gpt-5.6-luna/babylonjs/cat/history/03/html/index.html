@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🐈 Cat No.03 | GPT-5.6 Luna + Babylon.js</title>
+    <style>
+        html, body, canvas { width: 100%; height: 100%; margin: 0; display: block; touch-action: none; overflow: hidden; }
+        body { background: #15253d; }
+    </style>
+</head>
+<body>
+    <canvas id="renderCanvas" aria-label="猫の3Dモデル。ドラッグで回転、ホイールやピンチで拡大・縮小できます。"></canvas>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script>window.CAT_VARIANT = 3;</script>
+    <script src="index.js"></script>
+    <script>
+        const canvas = document.getElementById("renderCanvas");
+        const engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true }, true);
+        const scene = createScene();
+        engine.runRenderLoop(() => scene.render());
+        window.addEventListener("resize", () => engine.resize());
+    </script>
+</body>
+</html>
+
