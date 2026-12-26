@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ねこ工房 | Grok 4.7 · Cat No.01</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #1c1814; color: #f4ead6;
+      font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+    }
+    canvas { display: block; width: 100%; height: 100vh; height: 100dvh; touch-action: none; }
+    header, footer { position: fixed; inset-inline: 0; padding: clamp(16px, 3vw, 24px); pointer-events: none; }
+    header { top: 0; }
+    small { font-size: 11px; letter-spacing: .22em; color: #e8d7b8b3; }
+    h1 { margin: 4px 0; font-size: clamp(24px, 4vw, 30px); line-height: 1.2; color: #f7efe2; }
+    p { margin: 0; max-width: 320px; font-size: 14px; line-height: 1.625; color: #e8d7b8; }
+    footer { bottom: 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer div { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      pointer-events: auto; cursor: pointer; min-height: 44px; border-radius: 999px;
+      color: inherit; background: #0008; border: 1px solid #ffffff33;
+      padding: 8px 16px; font: inherit; font-size: 14px; white-space: nowrap;
+    }
+    button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+    [data-coat] { display: inline-flex; gap: 8px; align-items: center; padding-inline: 12px; }
+    [data-coat]::before {
+      content: ""; width: 12px; height: 12px; background: var(--swatch);
+      border: 1px solid #0003; border-radius: 50%;
+    }
+    button[aria-pressed="true"] { background: #f4ead6; color: #2a241f; }
+    #sleep { background: #e07a3d; color: #2a160c; border: 0; }
+    @media (max-width: 640px) {
+      footer { flex-direction: column; }
+      [data-coat] { padding-inline: 9px; gap: 6px; }
+    }
+    @media (max-width: 370px) {
+      [data-coat] { padding-inline: 6px; font-size: 12px; gap: 4px; }
+    }
+    @media (max-height: 500px) {
+      header p, header small { display: none; }
+      header, footer { padding: 8px; }
+      footer { flex-direction: row; gap: 6px; }
+      button, [data-coat] { min-height: 34px; padding: 5px 7px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="renderCanvas" aria-label="操作できる猫の3Dモデル"></canvas>
+  <header>
+    <small>BABYLON.JS SAMPLE</small>
+    <h1>ねこ工房</h1>
+    <p>球・円柱だけで組み立てた猫。ドラッグで回して、ホイールやピンチで近づけます。</p>
+  </header>
+  <footer>
+    <div role="group" aria-label="毛色">
+      <button data-coat="ginger" style="--swatch:#db7a38" aria-pressed="true">茶トラ</button>
+      <button data-coat="gray" style="--swatch:#8c8c94" aria-pressed="false">グレー</button>
+      <button data-coat="calico" style="--swatch:#efe6d4" aria-pressed="false">三毛</button>
+      <button data-coat="black" style="--swatch:#1f1c1e" aria-pressed="false">黒</button>
+    </div>
+    <div>
+      <button id="sleep">お昼寝</button>
+      <button id="spin">くるくる</button>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/babylonjs@9.40.0/babylon.js"></script>
+  <script src="index.js"></script>
+  <script>
+    const canvas = document.getElementById("renderCanvas");
+    const engine = new BABYLON.Engine(canvas, true, {
+      preserveDrawingBuffer: false, stencil: true, powerPreference: "high-performance"
+    });
+    const scene = createScene();
+    const state = scene.metadata;
+    const coats = document.querySelectorAll("[data-coat]");
+    for (const button of coats) {
+      button.onclick = () => {
+        state.coat = button.dataset.coat;
+        for (const option of coats) option.setAttribute("aria-pressed", String(option === button));
+      };
+    }
+    const sleep = document.getElementById("sleep");
+    const spin = document.getElementById("spin");
+    sleep.onclick = () => {
+      state.sleeping = !state.sleeping;
+      sleep.textContent = state.sleeping ? "起きる" : "お昼寝";
+    };
+    spin.onclick = () => {
+      state.spinning = !state.spinning;
+      spin.textContent = state.spinning ? "回転ストップ" : "くるくる";
+    };
+    engine.runRenderLoop(() => scene.render());
+    window.addEventListener("resize", () => engine.resize());
+  </script>
+</body>
+</html>
