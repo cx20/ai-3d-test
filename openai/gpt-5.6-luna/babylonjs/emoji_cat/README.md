@@ -1,4 +1,4 @@
-## ChatGPT GPT-5.6 Luna + Babylon.js
+## GPT-5.6 Luna + Babylon.js
 
 ### 🐱 同じプロンプトで生成した5例
 
