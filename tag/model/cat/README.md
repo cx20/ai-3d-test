@@ -35,3 +35,15 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/babylonjs/cat/history/05/html/index.html" title="[Babylon.js][Claude][Opus 5.6] Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/babylonjs/cat/history/05/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Cat No.5" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Claude Opus 4.8 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/01/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.1" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/01/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.1" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/02/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.2" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/02/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.2" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/03/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.3" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/03/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.3" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/04/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.4" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/04/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.4" width="160" height="160"></a></td>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/05/html/index.html" title="[Babylon.js][Claude][Opus 4.8] Cat No.5" ><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-4.8/babylonjs/cat/history/05/screenshot/screenshot.jpg" alt="Claude Opus 4.8 Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
