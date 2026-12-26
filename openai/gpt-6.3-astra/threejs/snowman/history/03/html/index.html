@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雪だるま No.03 | GPT-6.3 Astra + three.js</title>
+  <style>
+    body { margin: 0; background: #dceaf6; }
+    canvas { display: block; width: 100%; height: 100vh; height: 100dvh; touch-action: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas aria-label="雪だるま No.03。ドラッグで回転、ホイールやピンチでズーム、ダブルクリックで元の視点に戻ります。"></canvas>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>
