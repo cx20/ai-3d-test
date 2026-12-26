@@ -100,6 +100,14 @@
 </tr>
 </table>
 
+### Claude 3 Opus + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/cat/history/01/html/index.html" title="[three.js][Claude 3 Opus] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-3-opus/threejs/cat/history/01/screenshot/screenshot.jpg" alt="Claude 3 Opus Cat No.1" width="160" height="160"></a><br><small>Missing cat.glb</small></td>
+</tr>
+</table>
+
 ### Grok 4.7 + Babylon.js
 
 <table>
