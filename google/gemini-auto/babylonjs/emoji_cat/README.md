@@ -1,14 +1,17 @@
 ## Gemini (Auto) + Babylon.js
 
+画像をクリックするとデモが開きます。ドラッグで回転し、ホイールやピンチ操作で拡大・縮小できます。
+
+| No.01 基本形 | No.02 毛並み | No.03 ブロック | No.04 多面体 | No.05 あみぐるみ |
+| :---: | :---: | :---: | :---: | :---: |
+| [![基本形](history/01/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/01/html/index.html) | [![毛並み](history/02/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/02/html/index.html) | [![ブロック](history/03/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/03/html/index.html) | [![多面体](history/04/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/04/html/index.html) | [![あみぐるみ](history/05/screenshot/screenshot.jpg)](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/05/html/index.html) |
+| [JS](history/01/html/index.js) · [HTML](history/01/html/index.html) | [JS](history/02/html/index.js) · [HTML](history/02/html/index.html) | [JS](history/03/html/index.js) · [HTML](history/03/html/index.html) | [JS](history/04/html/index.js) · [HTML](history/04/html/index.html) | [JS](history/05/html/index.js) · [HTML](history/05/html/index.html) |
+
 ### Emoji Cat No.01
-
-<a href="https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/01/html/index.html"><img src="history/01/screenshot/screenshot.jpg" width="256" alt="Gemini (Auto) Emoji Cat No.01"></a>
-
-[デモを開く](https://cx20.github.io/ai-3d-test/google/gemini-auto/babylonjs/emoji_cat/history/01/html/index.html) · [JavaScript](history/01/html/index.js) · [HTML](history/01/html/index.html)
 
 🐱 を球や円柱、トーラスで表現した猫の顔です。初期表示では後頭部が見えます。左右にドラッグして反対側に回ると、目やひげ、口が見えます。
 
-### プロンプト
+#### プロンプト
 
 ~~~text
 Babylon.jsの基本meshを用いて{絵文字}を3Dで表現するサンプルを教えてください。
@@ -21,8 +24,34 @@ Babylon.jsの基本meshを用いて{絵文字}を3Dで表現するサンプル�
 3D表現してほしい{絵文字}は🐱です。
 ~~~
 
-### 生成と撮影
+#### 生成と撮影
 
 Gemini のウェブ版で「自動モード」を選びました。実際に使われたモデルのバージョンは画面上で確認できませんでした。
 
 Gemini が生成した `createScene` 関数をそのまま使い、Babylon.js 9.40.0 で実行する HTML を追加しました。サムネイルは撮影時だけカメラを正面に回し、顔全体が収まるように調整した実行画面です。
+
+### Emoji Cat No.02〜05
+
+Gemini のウェブ版で「自動モード」を選び、表現方法ごとに新しいチャットで生成しました。使用されたモデルのバージョンは画面では確認できませんでした。
+
+生成した JavaScript は行末の空白を除いてそのまま使いました。毛並みや編み目もメッシュと色で表現しており、外部のモデルや画像は読み込みません。
+
+サムネイルは GPU を使って Chrome で実行した画面です。No.02 はひげの先まで収まるよう、撮影時だけ少し離れました。No.03〜05 は初期視点で撮影しました。
+
+No.02 の毛並みは、検証時に Chrome のソフトウェア描画（SwiftShader）で大きな三角形が顔に重なりました。同じコードを GPU で描画すると、顔と毛が表示されました。
+
+#### プロンプト
+
+Claude 版の絵文字の猫と比較できるように、次の4種類の表現方法を指定しました。各回のプロンプトでは、下の `{表現方法}` に対応する文を入れています。
+
+- No.02　毛並み。短いふわふわした毛を顔や耳に生やし、毛の流れを細かいメッシュで表現。
+- No.03　ブロック。小さな立方体を積んだ立体的なボクセルアート。顔のパーツも角ばった形。
+- No.04　多面体。大きな三角形の面と陰影が見えるローポリの立体。
+- No.05　あみぐるみ。太い毛糸で編んだぬいぐるみのように、立体的な編み目を顔一面に並べる。
+
+~~~text
+Babylon.js の基本メッシュで絵文字 🐱 の顔だけを3Dで表現してください。
+表現方法は「{表現方法}」
+黄色い丸顔、三角の耳、額の縞、黒い目、小さな鼻、ω形の口と左右のひげを、元の絵文字の配色で作ってください。顔の部品は表面に沿って埋まらないように置き、正面から耳とひげの先まで大きく収めてください。外部モデル・画像・テクスチャ・文字描画は使わず、すべて立体の形状と色で表現してください。
+Babylon.js 9.40.0 で engine と canvas は定義済み。ArcRotateCamera で操作できる createScene 関数のみ、1つのコードブロックで提示してください。円錐は MeshBuilder.CreateCylinder の diameterTop: 0 で作ってください。ツールは使用しないでください。
+~~~
