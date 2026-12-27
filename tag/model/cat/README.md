@@ -196,6 +196,14 @@
 </tr>
 </table>
 
+### Grok 4.7 + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgpu/cat/history/01/html/index.html" title="[WebGPU][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgpu/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Gemini (Auto) + Babylon.js
 
 <table>
@@ -249,5 +257,13 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgl/cat/history/01/html/index.html" title="[WebGL 2][Gemini 4 Neon] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgl/cat/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgpu/cat/history/01/html/index.html" title="[WebGPU][Gemini 4 Neon] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgpu/cat/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.1" width="160" height="160"></a></td>
 </tr>
 </table>
