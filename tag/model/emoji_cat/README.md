@@ -24,6 +24,14 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/playcanvas/emoji_cat/history/01/html/index.html" title="[PlayCanvas][GPT-6.3 Astra] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/playcanvas/emoji_cat/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Emoji Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-6.3 Astra + WebGL 2
 
 <table>
@@ -121,6 +129,14 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/03/html/index.html" title="[three.js][Claude Opus 5.6] Emoji Cat No.3"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/03/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Emoji Cat No.3" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/04/html/index.html" title="[three.js][Claude Opus 5.6] Emoji Cat No.4"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/04/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Emoji Cat No.4" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/05/html/index.html" title="[three.js][Claude Opus 5.6] Emoji Cat No.5"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/emoji_cat/history/05/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Emoji Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Claude Opus 5.6 + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/emoji_cat/history/01/html/index.html" title="[PlayCanvas][Claude Opus 5.6] Emoji Cat No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/emoji_cat/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Emoji Cat No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
