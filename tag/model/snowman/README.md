@@ -32,6 +32,14 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/webgpu/snowman/history/01/html/index.html" title="[WebGPU][GPT-6.3 Astra] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/webgpu/snowman/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Snowman No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-5.6 Luna + Babylon.js
 
 <table>
@@ -159,6 +167,14 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgl/snowman/history/01/html/index.html" title="[WebGL 2][Claude Opus 5.6] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgl/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Claude Opus 5.6 + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/snowman/history/01/html/index.html" title="[WebGPU][Claude Opus 5.6] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
