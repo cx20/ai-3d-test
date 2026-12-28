@@ -40,6 +40,14 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/rhodonite/snowman/history/01/html/index.html" title="[Rhodonite][GPT-6.3 Astra] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/rhodonite/snowman/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Snowman No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-6.3 Astra + WebGL 2
 
 <table>
@@ -191,6 +199,14 @@
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/snowman/history/01/html/index.html" title="[PlayCanvas][Claude Opus 5.6] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Claude Opus 5.6 + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/rhodonite/snowman/history/01/html/index.html" title="[Rhodonite][Claude Opus 5.6] Snowman No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/rhodonite/snowman/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Snowman No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
