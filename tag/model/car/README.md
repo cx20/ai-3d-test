@@ -16,6 +16,22 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/playcanvas/car/history/01/html/index.html" title="[PlayCanvas][GPT-6.3 Astra] Car No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/playcanvas/car/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### GPT-6.3 Astra + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/rhodonite/car/history/01/html/index.html" title="[Rhodonite][GPT-6.3 Astra] Car No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/rhodonite/car/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-6.3 Astra + WebGL 2
 
 <table>
