@@ -236,6 +236,14 @@
 </tr>
 </table>
 
+### Grok 4.7 + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/playcanvas/cat/history/01/html/index.html" title="[PlayCanvas][Grok 4.7] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/playcanvas/cat/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Cat No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Grok 4.7 + WebGL 2
 
 <table>
@@ -297,6 +305,14 @@
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/03/html/index.html" title="[three.js][Gemini 4 Neon] Cat No.3"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/03/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.3" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/04/html/index.html" title="[three.js][Gemini 4 Neon] Cat No.4"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/04/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.4" width="160" height="160"></a></td>
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/05/html/index.html" title="[three.js][Gemini 4 Neon] Cat No.5"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/cat/history/05/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.5" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/playcanvas/cat/history/01/html/index.html" title="[PlayCanvas][Gemini 4 Neon] Cat No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/playcanvas/cat/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Cat No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
