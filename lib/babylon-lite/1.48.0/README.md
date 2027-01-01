@@ -1,6 +1,6 @@
 # Babylon Lite 1.48.0
 
-猫・絵文字の猫・雪だるまの6作品で共用する WebGPU 用の ES モジュールです。各作品の HTML が import map で `@babylonjs/lite` を [lite.min.js](lite.min.js) に割り当てます。デモは HTTPS または localhost から開いてください。
+猫・絵文字の猫・雪だるま・自動車の4テーマ、計8作品で共用する WebGPU 用の ES モジュールです。各作品の HTML が import map で `@babylonjs/lite` を [lite.min.js](lite.min.js) に割り当てます。デモは HTTPS または localhost から開いてください。
 
 ## ビルド手順
 

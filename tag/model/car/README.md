@@ -8,6 +8,14 @@
 </tr>
 </table>
 
+### GPT-6.3 Astra + Babylon Lite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/babylon-lite/car/history/01/html/index.html" title="[Babylon Lite][GPT-6.3 Astra] Car No.1"><img src="https://cx20.github.io/ai-3d-test/openai/gpt-6.3-astra/babylon-lite/car/history/01/screenshot/screenshot.jpg" alt="GPT-6.3 Astra Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### GPT-6.3 Astra + three.js
 
 <table>
