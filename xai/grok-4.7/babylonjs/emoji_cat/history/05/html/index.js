@@ -1,214 +1,157 @@
-const createScene = function () {
-    const scene = new BABYLON.Scene(engine);
-    scene.clearColor = new BABYLON.Color4(0.96, 0.94, 0.90, 1);
-    scene.ambientColor = new BABYLON.Color3(0.38, 0.32, 0.24);
+function createScene() {
+  const scene = new BABYLON.Scene(engine);
+  scene.clearColor = new BABYLON.Color4(0.91, 0.94, 0.96, 1);
 
-    const camera = new BABYLON.ArcRotateCamera(
-        "camera",
-        -Math.PI / 2,
-        Math.PI / 2,
-        7.3,
-        new BABYLON.Vector3(0, 0.22, 0),
-        scene
-    );
-    camera.attachControl(canvas, true);
-    camera.fov = 0.78;
-    camera.lowerRadiusLimit = 4;
-    camera.upperRadiusLimit = 18;
-    camera.wheelPrecision = 40;
-    camera.minZ = 0.05;
+  const cam = new BABYLON.ArcRotateCamera(
+    "cam", 0, Math.PI / 2.06, 4.7, new BABYLON.Vector3(0, 0.06, 0), scene
+  );
+  cam.attachControl(canvas, true);
+  cam.fov = 0.82;
+  cam.lowerRadiusLimit = 2.6;
+  cam.upperRadiusLimit = 12;
+  cam.wheelPrecision = 50;
 
-    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0, 1, 0.35), scene);
-    hemi.intensity = 0.78;
-    hemi.diffuse = new BABYLON.Color3(1, 0.98, 0.94);
-    hemi.groundColor = new BABYLON.Color3(0.48, 0.34, 0.22);
-    const key = new BABYLON.DirectionalLight("key", new BABYLON.Vector3(0.12, -0.4, -1), scene);
-    key.intensity = 0.62;
+  const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.1, 1, 0.4), scene);
+  hemi.intensity = 0.78;
+  hemi.groundColor = new BABYLON.Color3(0.5, 0.36, 0.24);
+  const dir = new BABYLON.DirectionalLight("dir", new BABYLON.Vector3(0.2, -0.45, -1), scene);
+  dir.intensity = 0.55;
 
-    const mat = function (name, hex, spec) {
-        const m = new BABYLON.StandardMaterial(name, scene);
-        const c = BABYLON.Color3.FromHexString(hex);
-        m.diffuseColor = c;
-        m.specularColor = new BABYLON.Color3(spec, spec, spec);
-        m.specularPower = 28;
-        m.emissiveColor = c.scale(0.08);
-        return m;
-    };
-    const yarn = mat("yarn", "#FFCC4D", 0.06);
-    const yarnDeep = mat("yarnDeep", "#F0B429", 0.05);
-    const innerEarMat = mat("innerEar", "#F0997B", 0.05);
-    const stripeMat = mat("stripe", "#C47A32", 0.04);
-    const eyeMat = mat("eye", "#1A1A1A", 0.55);
-    eyeMat.specularPower = 48;
-    const noseMat = mat("nose", "#E8884A", 0.08);
-    const ink = mat("ink", "#6A4A32", 0.04);
-    const glintMat = mat("glint", "#FFF8EC", 0.2);
-    glintMat.emissiveColor = new BABYLON.Color3(0.35, 0.33, 0.28);
+  const mat = (name, hex, spec = 0.04) => {
+    const m = new BABYLON.StandardMaterial(name, scene);
+    m.diffuseColor = BABYLON.Color3.FromHexString(hex);
+    m.specularColor = new BABYLON.Color3(spec, spec, spec);
+    return m;
+  };
+  const yarn = mat("yarn", "#FFCC4D");
+  const yarnAlt = mat("yarnAlt", "#F0B43A");
+  const stuffing = mat("stuffing", "#E39B2A");
+  const stripeMat = mat("stripe", "#C47A32");
+  const earIn = mat("earIn", "#F19A3E");
+  const eyeMat = mat("eye", "#1A1A1A", 0.4);
+  const shineMat = mat("shine", "#FFF8EE", 0.2);
+  const noseMat = mat("nose", "#E1843A");
+  const ink = mat("ink", "#6B4423");
 
-    const FACE_R = 1.46;
-    const face = BABYLON.MeshBuilder.CreateSphere("face", { diameter: FACE_R * 2, segments: 24 }, scene);
-    face.material = yarn;
+  const head = BABYLON.MeshBuilder.CreateSphere("head", { diameter: 1.86, segments: 20 }, scene);
+  head.material = stuffing;
 
-    const alignY = function (normal) {
-        const q = new BABYLON.Quaternion();
-        if (BABYLON.Vector3.Dot(BABYLON.Axis.Y, normal) < -0.999) {
-            BABYLON.Quaternion.RotationAxisToRef(BABYLON.Axis.X, Math.PI, q);
-            return q;
-        }
-        BABYLON.Quaternion.FromUnitVectorsToRef(BABYLON.Axis.Y, normal, q);
-        return q;
-    };
-
-    const bump = BABYLON.MeshBuilder.CreateSphere("bump", { diameter: 0.24, segments: 6 }, scene);
-    bump.material = yarn;
-    bump.isVisible = false;
-    const bumpDeep = bump.clone("bumpDeep");
-    bumpDeep.material = yarnDeep;
-    bumpDeep.isVisible = false;
-
-    const lat0 = -1.08;
-    const lat1 = 1.22;
-    const dLat = 0.135;
-    let row = 0;
-    for (let lat = lat0; lat <= lat1; lat += dLat) {
-        const ring = Math.cos(lat) * FACE_R;
-        const y = Math.sin(lat) * FACE_R;
-        const count = Math.max(7, Math.round((Math.PI * 2 * Math.max(ring, 0.18)) / 0.195));
-        const phase = (row % 2) * Math.PI / count;
-        const proto = row % 2 === 0 ? bump : bumpDeep;
-        for (let i = 0; i < count; i++) {
-            const a = (i / count) * Math.PI * 2 + phase;
-            const n = new BABYLON.Vector3(Math.cos(a) * Math.cos(lat), Math.sin(lat), Math.sin(a) * Math.cos(lat));
-            n.normalize();
-            const inst = proto.createInstance("st" + row + "_" + i);
-            const lift = 0.105 + 0.012 * Math.sin(row * 9.1 + i * 3.7);
-            inst.position = n.scale(FACE_R + lift);
-            inst.rotationQuaternion = alignY(n);
-            const s = 0.94 + ((row + i) % 4) * 0.035;
-            inst.scaling = new BABYLON.Vector3(s, 0.58 * s, s);
-        }
-        row++;
-    }
-
-    const frontOf = function (dir) {
-        const ref = Math.abs(dir.y) > 0.92 ? BABYLON.Axis.Z : BABYLON.Axis.Y;
-        const side = BABYLON.Vector3.Cross(ref, dir).normalize();
-        const front = BABYLON.Vector3.Cross(dir, side).normalize();
-        if (front.z < 0) {
-            front.scaleInPlace(-1);
-        }
-        return front;
-    };
-
-    const addEar = function (side) {
-        const dir = new BABYLON.Vector3(side * 0.58, 1.02, 0.02).normalize();
-        const ear = BABYLON.MeshBuilder.CreateCylinder("ear" + side, {
-            height: 1.02,
-            diameterTop: 0,
-            diameterBottom: 0.78,
-            tessellation: 3
-        }, scene);
-        ear.material = yarn;
-        ear.position = dir.scale(FACE_R + 0.46);
-        const spin = BABYLON.Quaternion.RotationAxis(BABYLON.Axis.Y, side > 0 ? 0.55 : 2.6);
-        ear.rotationQuaternion = alignY(dir).multiply(spin);
-
-        const inner = BABYLON.MeshBuilder.CreateCylinder("innerEar" + side, {
-            height: 0.58,
-            diameterTop: 0,
-            diameterBottom: 0.40,
-            tessellation: 3
-        }, scene);
-        inner.material = innerEarMat;
-        inner.rotationQuaternion = ear.rotationQuaternion.clone();
-        inner.position = ear.position.add(dir.scale(-0.06)).add(frontOf(dir).scale(0.16));
-    };
-    addEar(-1);
-    addEar(1);
-
-    const onFace = function (x, y, lift) {
-        const v = new BABYLON.Vector3(x, y, 1.25);
-        return v.normalize().scale(1.78 + (lift || 0));
-    };
-
-    const stripe = function (name, x, y0, y1) {
-        const path = [];
-        for (let i = 0; i <= 7; i++) {
-            const t = i / 7;
-            path.push(onFace(x, y0 + (y1 - y0) * t, 0.02));
-        }
-        const tube = BABYLON.MeshBuilder.CreateTube(name, {
-            path: path,
-            radius: 0.048,
-            tessellation: 6,
-            cap: BABYLON.Mesh.CAP_ALL
-        }, scene);
-        tube.material = stripeMat;
-    };
-    stripe("stripeL", -0.24, 0.42, 0.78);
-    stripe("stripeC", 0, 0.36, 0.92);
-    stripe("stripeR", 0.24, 0.42, 0.78);
-
-    const addEye = function (side) {
-        const eye = BABYLON.MeshBuilder.CreateSphere("eye" + side, { diameter: 0.40, segments: 12 }, scene);
-        eye.material = eyeMat;
-        eye.position = onFace(side * 0.40, 0.12, 0.06);
-        const g = BABYLON.MeshBuilder.CreateSphere("glint" + side, { diameter: 0.09, segments: 6 }, scene);
-        g.material = glintMat;
-        g.position = eye.position.add(new BABYLON.Vector3(side * -0.07, 0.09, 0.14));
-    };
-    addEye(-1);
-    addEye(1);
-
-    const nose = BABYLON.MeshBuilder.CreateCylinder("nose", {
-        height: 0.16,
-        diameterTop: 0,
-        diameterBottom: 0.30,
-        tessellation: 3
+  const proto = (name, material) => {
+    const t = BABYLON.MeshBuilder.CreateTorus(name, {
+      diameter: 0.23, thickness: 0.08, tessellation: 6
     }, scene);
-    nose.material = noseMat;
-    nose.position = onFace(0, -0.08, 0.08);
-    const noseSpin = BABYLON.Quaternion.RotationAxis(BABYLON.Axis.Y, Math.PI);
-    const noseFlip = BABYLON.Quaternion.RotationAxis(BABYLON.Axis.X, Math.PI);
-    nose.rotationQuaternion = alignY(nose.position.normalize()).multiply(noseFlip).multiply(noseSpin);
+    t.material = material;
+    t.isVisible = false;
+    return t;
+  };
+  const protoA = proto("protoA", yarn);
+  const protoB = proto("protoB", yarnAlt);
 
-    const mouthPath = [];
-    for (let i = 0; i <= 18; i++) {
-        const t = i / 18;
-        const x = (t - 0.5) * 0.62;
-        const wave = Math.cos(t * Math.PI * 4);
-        const y = -0.40 + wave * 0.075 - 0.02 * Math.sin(t * Math.PI);
-        mouthPath.push(onFace(x, y, 0.05));
+  const orient = (n, spin) => {
+    const base = Math.abs(n.y) > 0.9 ? BABYLON.Axis.Z : BABYLON.Axis.Y;
+    const t0 = BABYLON.Vector3.Cross(base, n).normalize();
+    const t1 = BABYLON.Vector3.Cross(n, t0);
+    const tangent = t0.scale(Math.cos(spin)).add(t1.scale(Math.sin(spin)));
+    return BABYLON.Quaternion.FromLookDirectionLH(tangent, n);
+  };
+  const alignY = (axis) => {
+    const a = axis.normalize();
+    const ref = Math.abs(a.y) > 0.95 ? BABYLON.Axis.Z : BABYLON.Axis.Y;
+    return BABYLON.Quaternion.FromLookDirectionLH(BABYLON.Vector3.Cross(ref, a).normalize(), a);
+  };
+
+  const rows = 12;
+  for (let lat = 1; lat < rows; lat++) {
+    const phi = (lat / rows) * Math.PI;
+    const ring = Math.sin(phi);
+    const count = Math.max(7, Math.round(ring * 20));
+    const src = lat % 2 ? protoA : protoB;
+    for (let i = 0; i < count; i++) {
+      const theta = (i / count) * Math.PI * 2 + (lat % 2) * Math.PI / count;
+      const n = new BABYLON.Vector3(Math.sin(theta) * ring, Math.cos(phi), Math.cos(theta) * ring);
+      const inst = src.createInstance("st" + lat + "x" + i);
+      inst.position = n.scale(1);
+      inst.rotationQuaternion = orient(n, (lat % 2) * 0.6);
     }
-    const mouth = BABYLON.MeshBuilder.CreateTube("mouth", {
-        path: mouthPath,
-        radius: 0.032,
-        tessellation: 6,
-        cap: BABYLON.Mesh.CAP_ALL
+  }
+
+  const ear = (s) => {
+    const outer = BABYLON.MeshBuilder.CreateCylinder("ear" + s, {
+      diameterTop: 0, diameterBottom: 0.58, height: 0.72, tessellation: 3
     }, scene);
-    mouth.material = ink;
+    outer.material = yarn;
+    outer.position.set(0.44 * s, 1.06, 0.08);
+    outer.rotation.set(0.16, 0.15 * s, -0.5 * s);
+    const inner = BABYLON.MeshBuilder.CreateCylinder("earIn" + s, {
+      diameterTop: 0, diameterBottom: 0.3, height: 0.38, tessellation: 3
+    }, scene);
+    inner.material = earIn;
+    inner.position = outer.position.add(new BABYLON.Vector3(0.03 * s, 0.06, 0.13));
+    inner.rotation.copyFrom(outer.rotation);
+  };
+  ear(1);
+  ear(-1);
 
-    const whisker = function (name, side, y, tilt) {
-        const root = onFace(side * 0.62, y, 0.08);
-        const mid = new BABYLON.Vector3(side * 1.35, y + tilt * 0.12, 1.48);
-        const tip = new BABYLON.Vector3(side * 2.22, y + tilt * 0.38, 1.28);
-        const w = BABYLON.MeshBuilder.CreateTube(name, {
-            path: [root, mid, tip],
-            radius: 0.022,
-            tessellation: 5,
-            cap: BABYLON.Mesh.CAP_ALL
-        }, scene);
-        w.material = ink;
-        const knot = BABYLON.MeshBuilder.CreateSphere(name + "k", { diameter: 0.07, segments: 5 }, scene);
-        knot.material = ink;
-        knot.position = root;
-    };
-    whisker("wL0", -1, -0.02, 1);
-    whisker("wL1", -1, -0.16, 0);
-    whisker("wL2", -1, -0.30, -1);
-    whisker("wR0", 1, -0.02, 1);
-    whisker("wR1", 1, -0.16, 0);
-    whisker("wR2", 1, -0.30, -1);
+  const stripe = (x, y, ax, ay, len) => {
+    const m = BABYLON.MeshBuilder.CreateCylinder("stripe", {
+      diameterTop: 0, diameterBottom: 0.09, height: len, tessellation: 5
+    }, scene);
+    m.material = stripeMat;
+    const n = new BABYLON.Vector3(x, y, 0.64).normalize();
+    m.position = n.scale(1.15);
+    m.rotationQuaternion = alignY(new BABYLON.Vector3(ax, ay, -0.12));
+  };
+  stripe(0, 0.55, 0, 1, 0.38);
+  stripe(-0.2, 0.52, -0.55, 0.85, 0.32);
+  stripe(0.2, 0.52, 0.55, 0.85, 0.32);
 
-    return scene;
-};
+  const eye = (s) => {
+    const n = new BABYLON.Vector3(0.3 * s, 0.09, 0.9).normalize();
+    const e = BABYLON.MeshBuilder.CreateSphere("eye" + s, { diameter: 0.26, segments: 10 }, scene);
+    e.material = eyeMat;
+    e.scaling.set(0.9, 1.16, 0.7);
+    e.position = n.scale(1.22);
+    const h = BABYLON.MeshBuilder.CreateSphere("hl" + s, { diameter: 0.065, segments: 6 }, scene);
+    h.material = shineMat;
+    h.position = e.position.add(new BABYLON.Vector3(0.04 * s, 0.055, 0.08));
+  };
+  eye(1);
+  eye(-1);
+
+  const nose = BABYLON.MeshBuilder.CreateCylinder("nose", {
+    diameterTop: 0, diameterBottom: 0.13, height: 0.1, tessellation: 3
+  }, scene);
+  nose.material = noseMat;
+  nose.position.set(0, -0.04, 1.24);
+  nose.rotation.x = Math.PI / 2;
+
+  const mouth = [];
+  for (let i = 0; i <= 18; i++) {
+    const t = i / 18;
+    const x = (t - 0.5) * 0.34;
+    const y = -0.2 + Math.cos(t * Math.PI * 4) * 0.05;
+    mouth.push(new BABYLON.Vector3(x, y, 0.84).normalize().scale(1.2));
+  }
+  const lip = BABYLON.MeshBuilder.CreateTube("mouth", {
+    path: mouth, radius: 0.026, tessellation: 6, cap: BABYLON.Mesh.CAP_ALL
+  }, scene);
+  lip.material = ink;
+
+  const whisker = (s, y, tilt) => {
+    const start = new BABYLON.Vector3(0.42 * s, y, 0.76).normalize().scale(1.16);
+    const end = start.add(new BABYLON.Vector3(0.82 * s, tilt, 0.06));
+    const axis = end.subtract(start);
+    const w = BABYLON.MeshBuilder.CreateCylinder("wh", {
+      diameter: 0.02, height: axis.length(), tessellation: 5
+    }, scene);
+    w.material = ink;
+    w.position = start.add(end).scale(0.5);
+    w.rotationQuaternion = alignY(axis);
+  };
+  [0.1, 0, -0.1].forEach((tilt, i) => {
+    whisker(1, 0.05 - i * 0.09, tilt);
+    whisker(-1, 0.05 - i * 0.09, tilt);
+  });
+
+  return scene;
+}

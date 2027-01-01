@@ -1,229 +1,183 @@
-const createScene = function () {
+function createScene() {
     const scene = new BABYLON.Scene(engine);
-    scene.clearColor = new BABYLON.Color4(0.62, 0.74, 0.86, 1);
+    scene.clearColor = new BABYLON.Color4(0.62, 0.78, 0.92, 1);
 
     const camera = new BABYLON.ArcRotateCamera(
-        "camera",
-        -Math.PI / 2,
-        1.12,
-        8.1,
-        new BABYLON.Vector3(0, 2.72, 0),
-        scene
+        "camera", Math.PI / 2, 1.25, 5.9,
+        new BABYLON.Vector3(0, 1.9, 0), scene
     );
     camera.attachControl(canvas, true);
-    camera.fov = 0.78;
     camera.lowerRadiusLimit = 3.2;
-    camera.upperRadiusLimit = 18;
-    camera.wheelPrecision = 40;
-    camera.minZ = 0.05;
+    camera.upperRadiusLimit = 14;
+    camera.wheelPrecision = 45;
+    camera.panningSensibility = 0;
+    camera.minZ = 0.1;
 
-    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.1, 1, 0.3), scene);
-    hemi.intensity = 0.85;
-    hemi.diffuse = new BABYLON.Color3(1, 1, 1);
-    hemi.groundColor = new BABYLON.Color3(0.35, 0.4, 0.5);
+    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.2, 1, 0.3), scene);
+    hemi.intensity = 0.92;
+    hemi.groundColor = new BABYLON.Color3(0.35, 0.32, 0.28);
+    const sun = new BABYLON.DirectionalLight("sun", new BABYLON.Vector3(-0.3, -0.7, -1), scene);
+    sun.position.set(1.5, 5, 5);
+    sun.intensity = 0.5;
 
-    const sun = new BABYLON.DirectionalLight("sun", new BABYLON.Vector3(0.25, -0.55, -1), scene);
-    sun.position = new BABYLON.Vector3(1, 6, 6);
-    sun.intensity = 0.7;
+    const woodMat = new BABYLON.StandardMaterial("wood", scene);
+    woodMat.diffuseColor = new BABYLON.Color3(0.48, 0.29, 0.13);
+    woodMat.specularColor = new BABYLON.Color3(0.1, 0.07, 0.04);
 
-    const woodMat = new BABYLON.StandardMaterial("woodMat", scene);
-    woodMat.diffuseColor = new BABYLON.Color3(0.5, 0.3, 0.13);
-    woodMat.specularColor = new BABYLON.Color3(0.12, 0.08, 0.04);
+    const snowMat = new BABYLON.StandardMaterial("snow", scene);
+    snowMat.diffuseColor = new BABYLON.Color3(0.97, 0.98, 1);
+    snowMat.specularColor = new BABYLON.Color3(0.16, 0.16, 0.18);
 
-    const woodDarkMat = new BABYLON.StandardMaterial("woodDarkMat", scene);
-    woodDarkMat.diffuseColor = new BABYLON.Color3(0.36, 0.2, 0.08);
-    woodDarkMat.specularColor = new BABYLON.Color3(0.08, 0.05, 0.03);
+    const blackMat = new BABYLON.StandardMaterial("black", scene);
+    blackMat.diffuseColor = new BABYLON.Color3(0.04, 0.04, 0.045);
 
-    const snowMat = new BABYLON.StandardMaterial("snowMat", scene);
-    snowMat.diffuseColor = new BABYLON.Color3(0.96, 0.97, 1);
-    snowMat.specularColor = new BABYLON.Color3(0.25, 0.25, 0.28);
-    snowMat.emissiveColor = new BABYLON.Color3(0.12, 0.13, 0.15);
+    const carrotMat = new BABYLON.StandardMaterial("carrot", scene);
+    carrotMat.diffuseColor = new BABYLON.Color3(0.95, 0.42, 0.06);
 
-    const coalMat = new BABYLON.StandardMaterial("coalMat", scene);
-    coalMat.diffuseColor = new BABYLON.Color3(0.04, 0.04, 0.045);
-    coalMat.specularColor = new BABYLON.Color3(0.2, 0.2, 0.2);
+    const branchMat = new BABYLON.StandardMaterial("branch", scene);
+    branchMat.diffuseColor = new BABYLON.Color3(0.36, 0.22, 0.1);
 
-    const carrotMat = new BABYLON.StandardMaterial("carrotMat", scene);
-    carrotMat.diffuseColor = new BABYLON.Color3(0.95, 0.45, 0.08);
-    carrotMat.emissiveColor = new BABYLON.Color3(0.2, 0.07, 0);
-    carrotMat.specularColor = new BABYLON.Color3(0.15, 0.08, 0.02);
+    const redMat = new BABYLON.StandardMaterial("red", scene);
+    redMat.diffuseColor = new BABYLON.Color3(0.78, 0.07, 0.08);
+    redMat.specularColor = new BABYLON.Color3(0.4, 0.22, 0.22);
 
-    const branchMat = new BABYLON.StandardMaterial("branchMat", scene);
-    branchMat.diffuseColor = new BABYLON.Color3(0.38, 0.24, 0.1);
-    branchMat.specularColor = new BABYLON.Color3(0.05, 0.04, 0.02);
-
-    const bucketMat = new BABYLON.StandardMaterial("bucketMat", scene);
-    bucketMat.diffuseColor = new BABYLON.Color3(0.78, 0.08, 0.09);
-    bucketMat.specularColor = new BABYLON.Color3(0.35, 0.12, 0.12);
-    bucketMat.specularPower = 32;
-
-    const glassMat = new BABYLON.StandardMaterial("glassMat", scene);
-    glassMat.diffuseColor = new BABYLON.Color3(0.75, 0.88, 0.95);
+    const glassMat = new BABYLON.StandardMaterial("glass", scene);
+    glassMat.diffuseColor = new BABYLON.Color3(0.75, 0.88, 1);
     glassMat.specularColor = new BABYLON.Color3(1, 1, 1);
-    glassMat.specularPower = 96;
-    glassMat.emissiveColor = new BABYLON.Color3(0.08, 0.12, 0.16);
     glassMat.alpha = 0.16;
-    glassMat.transparencyMode = BABYLON.Material.MATERIAL_ALPHABLEND;
     glassMat.backFaceCulling = false;
-    glassMat.needDepthPrePass = true;
+    glassMat.transparencyMode = BABYLON.Material.MATERIAL_ALPHABLEND;
 
-    const foot = BABYLON.MeshBuilder.CreateCylinder("foot", { height: 0.32, diameter: 4.7, tessellation: 48 }, scene);
-    foot.position.y = 0.16;
-    foot.material = woodDarkMat;
-
-    const column = BABYLON.MeshBuilder.CreateCylinder("column", {
-        height: 0.7,
-        diameterTop: 2.7,
-        diameterBottom: 3.15,
-        tessellation: 40
+    const pedestal = BABYLON.MeshBuilder.CreateCylinder("pedestal", {
+        height: 0.42, diameterTop: 3.5, diameterBottom: 3.9, tessellation: 48
     }, scene);
-    column.position.y = 0.67;
-    column.material = woodMat;
+    pedestal.position.y = 0.21;
+    pedestal.material = woodMat;
 
-    const cap = BABYLON.MeshBuilder.CreateCylinder("cap", { height: 0.28, diameter: 3.7, tessellation: 48 }, scene);
-    cap.position.y = 1.16;
-    cap.material = woodDarkMat;
+    const collar = BABYLON.MeshBuilder.CreateCylinder("collar", {
+        height: 0.16, diameter: 2.55, tessellation: 40
+    }, scene);
+    collar.position.y = 0.48;
+    collar.material = woodMat;
 
-    const floorY = 1.3;
-    const globeCenter = new BABYLON.Vector3(0, 3.08, 0);
-    const globeRadius = 2.34;
+    const globe = BABYLON.MeshBuilder.CreateSphere("globe", { diameter: 3.35, segments: 48 }, scene);
+    globe.position.y = 2.08;
+    globe.material = glassMat;
 
-    const glass = BABYLON.MeshBuilder.CreateSphere("glass", { diameter: globeRadius * 2, segments: 48 }, scene);
-    glass.position.copyFrom(globeCenter);
-    glass.material = glassMat;
+    const snowBed = BABYLON.MeshBuilder.CreateCylinder("snowBed", {
+        height: 0.22, diameterTop: 2.15, diameterBottom: 2.45, tessellation: 32
+    }, scene);
+    snowBed.position.y = 0.68;
+    snowBed.material = snowMat;
 
-    const snowFloor = BABYLON.MeshBuilder.CreateCylinder("snowFloor", { height: 0.1, diameter: 2.85, tessellation: 40 }, scene);
-    snowFloor.position.y = floorY + 0.02;
-    snowFloor.material = snowMat;
-
-    const body = BABYLON.MeshBuilder.CreateSphere("body", { diameter: 1.16, segments: 24 }, scene);
-    body.position.y = floorY + 0.52;
+    const body = BABYLON.MeshBuilder.CreateSphere("body", { diameter: 1.12, segments: 28 }, scene);
+    body.position.y = 1.18;
     body.material = snowMat;
 
-    const belly = BABYLON.MeshBuilder.CreateSphere("belly", { diameter: 0.86, segments: 24 }, scene);
-    belly.position.y = floorY + 1.28;
-    belly.material = snowMat;
+    const torso = BABYLON.MeshBuilder.CreateSphere("torso", { diameter: 0.86, segments: 24 }, scene);
+    torso.position.y = 1.95;
+    torso.material = snowMat;
 
-    const head = BABYLON.MeshBuilder.CreateSphere("head", { diameter: 0.66, segments: 24 }, scene);
-    head.position.y = floorY + 1.92;
+    const head = BABYLON.MeshBuilder.CreateSphere("head", { diameter: 0.62, segments: 24 }, scene);
+    head.position.y = 2.58;
     head.material = snowMat;
 
     const eyeL = BABYLON.MeshBuilder.CreateSphere("eyeL", { diameter: 0.09, segments: 10 }, scene);
-    eyeL.parent = head;
-    eyeL.position = new BABYLON.Vector3(-0.11, 0.06, 0.29);
-    eyeL.material = coalMat;
+    eyeL.position.set(-0.11, 2.64, 0.27);
+    eyeL.material = blackMat;
+    const eyeR = eyeL.clone("eyeR");
+    eyeR.position.x = 0.11;
 
-    const eyeR = BABYLON.MeshBuilder.CreateSphere("eyeR", { diameter: 0.09, segments: 10 }, scene);
-    eyeR.parent = head;
-    eyeR.position = new BABYLON.Vector3(0.11, 0.06, 0.29);
-    eyeR.material = coalMat;
+    for (let i = -2; i <= 2; i++) {
+        const lip = BABYLON.MeshBuilder.CreateSphere("lip" + i, { diameter: 0.04, segments: 6 }, scene);
+        lip.position.set(i * 0.05, 2.46 - Math.abs(i) * 0.016, 0.27);
+        lip.material = blackMat;
+    }
 
     const nose = BABYLON.MeshBuilder.CreateCylinder("nose", {
-        height: 0.4,
-        diameterTop: 0,
-        diameterBottom: 0.1,
-        tessellation: 10
+        height: 0.36, diameterTop: 0, diameterBottom: 0.09, tessellation: 10
     }, scene);
-    nose.parent = head;
     nose.rotation.x = Math.PI / 2;
-    nose.position = new BABYLON.Vector3(0, -0.01, 0.46);
+    nose.position.set(0, 2.56, 0.46);
     nose.material = carrotMat;
 
-    const smile = [[-0.12, -0.1, 0.29], [-0.06, -0.14, 0.3], [0, -0.155, 0.3], [0.06, -0.14, 0.3], [0.12, -0.1, 0.29]];
-    for (let i = 0; i < smile.length; i++) {
-        const dot = BABYLON.MeshBuilder.CreateSphere("smile" + i, { diameter: 0.045, segments: 8 }, scene);
-        dot.parent = head;
-        dot.position = new BABYLON.Vector3(smile[i][0], smile[i][1], smile[i][2]);
-        dot.material = coalMat;
-    }
-
-    const buttonYs = [-0.12, 0.08, 0.26];
-    for (let i = 0; i < buttonYs.length; i++) {
-        const button = BABYLON.MeshBuilder.CreateSphere("button" + i, { diameter: 0.09, segments: 10 }, scene);
-        button.parent = belly;
-        button.position = new BABYLON.Vector3(0, buttonYs[i], 0.4);
-        button.material = coalMat;
-    }
-
-    function addBranch(name, side) {
-        const arm = BABYLON.MeshBuilder.CreateCylinder(name, { height: 0.78, diameter: 0.065, tessellation: 6 }, scene);
+    [-1, 1].forEach((side) => {
+        const arm = BABYLON.MeshBuilder.CreateCylinder("arm" + side, {
+            height: 0.62, diameter: 0.05, tessellation: 8
+        }, scene);
+        arm.position.set(side * 0.64, 2.02, 0);
+        arm.rotation.z = side * -1.05;
         arm.material = branchMat;
-        arm.position = new BABYLON.Vector3(side * 0.58, belly.position.y + 0.08, 0.05);
-        arm.rotation.z = side * 1.02;
-        arm.rotation.x = 0.35;
 
-        const forkA = BABYLON.MeshBuilder.CreateCylinder(name + "A", { height: 0.26, diameter: 0.035, tessellation: 5 }, scene);
-        forkA.parent = arm;
-        forkA.material = branchMat;
-        forkA.position.y = 0.28;
-        forkA.rotation.z = side * -0.85;
-        forkA.rotation.x = 0.4;
+        const twig = BABYLON.MeshBuilder.CreateCylinder("twig" + side, {
+            height: 0.2, diameterTop: 0, diameterBottom: 0.028, tessellation: 6
+        }, scene);
+        twig.position.set(side * 0.9, 2.2, 0.04);
+        twig.rotation.z = side * 0.45;
+        twig.rotation.x = 0.55;
+        twig.material = branchMat;
+    });
 
-        const forkB = BABYLON.MeshBuilder.CreateCylinder(name + "B", { height: 0.2, diameter: 0.03, tessellation: 5 }, scene);
-        forkB.parent = arm;
-        forkB.material = branchMat;
-        forkB.position.y = 0.22;
-        forkB.rotation.z = side * 0.7;
-        forkB.rotation.y = 0.6;
+    for (let i = 0; i < 3; i++) {
+        const coal = BABYLON.MeshBuilder.CreateSphere("coal" + i, { diameter: 0.07, segments: 8 }, scene);
+        coal.position.set(0, 2.1 - i * 0.18, 0.4);
+        coal.material = blackMat;
     }
-    addBranch("armL", -1);
-    addBranch("armR", 1);
 
-    const brim = BABYLON.MeshBuilder.CreateCylinder("brim", { height: 0.07, diameter: 0.92, tessellation: 24 }, scene);
-    brim.parent = head;
-    brim.position.y = 0.28;
-    brim.material = bucketMat;
+    const bucket = BABYLON.MeshBuilder.CreateCylinder("bucket", {
+        height: 0.34, diameterTop: 0.5, diameterBottom: 0.42, tessellation: 24
+    }, scene);
+    bucket.position.y = 3.02;
+    bucket.material = redMat;
 
-    const crown = BABYLON.MeshBuilder.CreateCylinder("crown", { height: 0.36, diameter: 0.56, tessellation: 24 }, scene);
-    crown.parent = head;
-    crown.position.y = 0.48;
-    crown.material = bucketMat;
+    const brim = BABYLON.MeshBuilder.CreateCylinder("brim", {
+        height: 0.045, diameter: 0.64, tessellation: 24
+    }, scene);
+    brim.position.y = 2.86;
+    brim.material = redMat;
 
-    const handle = BABYLON.MeshBuilder.CreateTorus("handle", { diameter: 0.34, thickness: 0.035, tessellation: 20 }, scene);
-    handle.parent = crown;
-    handle.position.x = 0.26;
-    handle.rotation.z = Math.PI / 2;
-    handle.material = bucketMat;
+    const lid = BABYLON.MeshBuilder.CreateCylinder("lid", {
+        height: 0.04, diameter: 0.48, tessellation: 20
+    }, scene);
+    lid.position.y = 3.18;
+    lid.material = redMat;
 
-    const innerR = 2.08;
+    const handle = BABYLON.MeshBuilder.CreateTorus("handle", {
+        diameter: 0.32, thickness: 0.028, tessellation: 16
+    }, scene);
+    handle.position.set(0.24, 3.1, 0);
+    handle.rotation.z = Math.PI / 2.5;
+    handle.material = redMat;
+
     const flakes = [];
-    function parkFlake(mesh, atTop) {
-        const y = atTop
-            ? globeCenter.y + 1.15 + Math.random() * 0.7
-            : globeCenter.y - 1.3 + Math.random() * 2.7;
-        const room = Math.sqrt(Math.max(0.04, innerR * innerR - (y - globeCenter.y) * (y - globeCenter.y)));
-        const rad = Math.sqrt(Math.random()) * room * 0.88;
-        const ang = Math.random() * Math.PI * 2;
-        mesh.position.set(Math.cos(ang) * rad, Math.max(y, floorY + 0.12), Math.sin(ang) * rad);
-    }
-
-    for (let i = 0; i < 72; i++) {
+    for (let i = 0; i < 70; i++) {
         const flake = BABYLON.MeshBuilder.CreateSphere("flake" + i, {
-            diameter: 0.045 + (i % 5) * 0.012,
-            segments: 4
+            diameter: 0.035 + (i % 5) * 0.008, segments: 4
         }, scene);
         flake.material = snowMat;
-        parkFlake(flake, false);
-        flakes.push({
-            mesh: flake,
-            speed: 0.28 + (i % 7) * 0.06,
-            drift: ((i % 9) - 4) * 0.04
-        });
+        const ang = (i * 2.399) % (Math.PI * 2);
+        const rad = (i % 10) * 0.11;
+        flake.position.set(Math.cos(ang) * rad, 1.05 + (i % 16) * 0.13, Math.sin(ang) * rad);
+        flake.metadata = { v: 0.32 + (i % 7) * 0.06, wobble: i * 0.7 };
+        flakes.push(flake);
     }
 
-    scene.registerBeforeRender(() => {
+    scene.onBeforeRenderObservable.add(() => {
         const dt = Math.min(scene.getEngine().getDeltaTime() / 1000, 0.05);
-        for (let i = 0; i < flakes.length; i++) {
-            const flake = flakes[i];
-            const p = flake.mesh.position;
-            p.y -= flake.speed * dt;
-            p.x += flake.drift * dt;
-            const away = BABYLON.Vector3.Distance(p, globeCenter);
-            if (p.y < floorY + 0.08 || away > innerR) {
-                parkFlake(flake.mesh, true);
+        for (const flake of flakes) {
+            const md = flake.metadata;
+            flake.position.y -= md.v * dt;
+            flake.position.x += Math.sin(md.wobble + flake.position.y * 5) * 0.15 * dt;
+            const dx = flake.position.x;
+            const dy = flake.position.y - 2.08;
+            const dz = flake.position.z;
+            if (flake.position.y < 0.84 || dx * dx + dy * dy + dz * dz > 2.1) {
+                const a = Math.random() * Math.PI * 2;
+                const r = Math.random() * 1.05;
+                flake.position.set(Math.cos(a) * r, 3.15 - r * 0.15, Math.sin(a) * r);
             }
         }
     });
 
     return scene;
-};
+}

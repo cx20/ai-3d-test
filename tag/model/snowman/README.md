@@ -274,7 +274,7 @@
 </tr>
 </table>
 
-### Grok 4.7 + Babylon.js
+### Grok 4.7 + Babylon.js（medium）
 
 <table>
 <tr>
@@ -286,7 +286,7 @@
 </tr>
 </table>
 
-### Grok 4.7 + three.js
+### Grok 4.7 + three.js（medium）
 
 <table>
 <tr>
@@ -298,7 +298,7 @@
 </tr>
 </table>
 
-### Grok 4.7 + WebGL 2
+### Grok 4.7 + WebGL 2（medium）
 
 <table>
 <tr>
@@ -306,7 +306,7 @@
 </tr>
 </table>
 
-### Grok 4.7 + WebGPU
+### Grok 4.7 + WebGPU（medium）
 
 <table>
 <tr>

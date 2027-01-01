@@ -1,147 +1,124 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const COLOR = {
-  face: 0xffcc4d,
-  innerEar: 0xf4a0a0,
-  eye: 0x2b2b2b,
-  highlight: 0xffffff,
-  nose: 0xe25d6a,
-  mouth: 0x6d4c41,
-  whisker: 0xb08968,
-};
-
 const canvas = document.querySelector('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.NoToneMapping;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf4f7fb);
+scene.background = new THREE.Color(0xf4f1ec);
 
-const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-camera.position.set(0.85, 0.32, 4.6);
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0.35, 0.3, 5.2);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 0.05, 0);
 controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-controls.minDistance = 2.4;
-controls.maxDistance = 12;
-controls.update();
+controls.target.set(0, 0.05, 0);
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.62));
-const key = new THREE.DirectionalLight(0xffffff, 0.55);
-key.position.set(1.6, 2.4, 4);
+scene.add(new THREE.HemisphereLight(0xfff8ef, 0xe7d7c4, 0.72));
+const key = new THREE.DirectionalLight(0xffffff, 1.15);
+key.position.set(2.6, 4.2, 3.4);
 scene.add(key);
-const fill = new THREE.DirectionalLight(0xfff6ea, 0.22);
-fill.position.set(-2.2, -0.4, 3.2);
+const fill = new THREE.DirectionalLight(0xffe0c2, 0.32);
+fill.position.set(-3.2, 0.8, 2);
 scene.add(fill);
+
+const yellow = new THREE.MeshStandardMaterial({ color: 0xFFCC4D, roughness: 0.62 });
+const pinkEar = new THREE.MeshStandardMaterial({ color: 0xF5A3B8, roughness: 0.58 });
+const eyeMat = new THREE.MeshStandardMaterial({ color: 0x3A2A22, roughness: 0.35 });
+const white = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.2 });
+const noseMat = new THREE.MeshStandardMaterial({ color: 0xE56B88, roughness: 0.42 });
+const mouthMat = new THREE.MeshStandardMaterial({ color: 0x5D4037, roughness: 0.5 });
+const whiskerMat = new THREE.MeshStandardMaterial({ color: 0x8D6E63, roughness: 0.45 });
 
 const cat = new THREE.Group();
 scene.add(cat);
 
-function lambert(color) {
-  return new THREE.MeshLambertMaterial({ color });
-}
+cat.add(new THREE.Mesh(new THREE.SphereGeometry(1.22, 48, 36), yellow));
 
-const faceMat = lambert(COLOR.face);
-const innerEarMat = lambert(COLOR.innerEar);
-const eyeMat = lambert(COLOR.eye);
-const highlightMat = lambert(COLOR.highlight);
-const noseMat = lambert(COLOR.nose);
-const mouthMat = lambert(COLOR.mouth);
-const whiskerMat = lambert(COLOR.whisker);
+function addEar(sign) {
+  const outer = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.98, 24), yellow);
+  outer.scale.set(0.78, 1, 0.48);
+  outer.position.set(sign * 0.74, 1.08, -0.02);
+  outer.rotation.set(-0.18, 0, sign * -0.42);
+  cat.add(outer);
 
-const head = new THREE.Mesh(new THREE.SphereGeometry(1.18, 48, 32), faceMat);
-head.scale.set(1.05, 0.96, 0.88);
-cat.add(head);
-
-function addEar(side) {
-  const ear = new THREE.Group();
-  ear.position.set(side * 0.68, 0.96, -0.04);
-  ear.rotation.x = -0.16;
-  ear.rotation.z = side * -0.4;
-
-  const outer = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.76, 3), faceMat);
-  outer.rotation.y = Math.PI;
-  ear.add(outer);
-
-  const inner = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.4, 3), innerEarMat);
-  inner.rotation.y = Math.PI;
-  inner.position.set(0, -0.05, 0.07);
-  ear.add(inner);
-
-  cat.add(ear);
+  const inner = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.52, 20), pinkEar);
+  inner.scale.set(0.72, 1, 0.4);
+  inner.position.set(sign * 0.69, 1.0, 0.2);
+  inner.rotation.set(-0.18, 0, sign * -0.42);
+  cat.add(inner);
 }
 addEar(-1);
 addEar(1);
 
-const eyeGeo = new THREE.SphereGeometry(0.17, 24, 16);
-const shineGeo = new THREE.SphereGeometry(0.045, 12, 8);
-
-function addEye(side) {
-  const eye = new THREE.Mesh(eyeGeo, eyeMat);
-  eye.scale.set(0.82, 1.12, 0.48);
-  eye.position.set(side * 0.42, 0.16, 1.05);
-  eye.rotation.z = side * -0.14;
+function addEye(sign) {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 18), eyeMat);
+  eye.scale.set(0.9, 1.22, 0.46);
+  eye.position.set(sign * 0.46, 0.16, 1.04);
+  eye.rotation.z = sign * -0.1;
   cat.add(eye);
 
-  const shine = new THREE.Mesh(shineGeo, highlightMat);
-  shine.position.set(side * 0.42 - 0.05, 0.23, 1.14);
-  cat.add(shine);
+  const hi = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), white);
+  hi.position.set(sign * 0.46 - 0.07, 0.27, 1.17);
+  cat.add(hi);
+
+  const hi2 = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), white);
+  hi2.position.set(sign * 0.46 + 0.07, 0.08, 1.16);
+  cat.add(hi2);
 }
 addEye(-1);
 addEye(1);
 
-const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 3), noseMat);
-nose.rotation.x = Math.PI / 2;
-nose.position.set(0, -0.02, 1.16);
+const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.58, 32, 24), yellow);
+muzzle.scale.set(1.2, 0.75, 0.7);
+muzzle.position.set(0, -0.32, 0.8);
+cat.add(muzzle);
+
+const nose = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.16, 3), noseMat);
+nose.scale.set(1.15, 1, 0.62);
+nose.rotation.set(0, Math.PI / 6, Math.PI);
+nose.position.set(0, -0.12, 1.3);
 cat.add(nose);
 
-const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.1, 8), mouthMat);
-stem.position.set(0, -0.14, 1.14);
-cat.add(stem);
+const philtrum = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.15, 8), mouthMat);
+philtrum.position.set(0, -0.28, 1.25);
+cat.add(philtrum);
 
-for (const side of [-1, 1]) {
-  const arc = new THREE.Mesh(
-    new THREE.TorusGeometry(0.1, 0.016, 8, 18, Math.PI),
-    mouthMat
-  );
-  arc.rotation.z = Math.PI;
-  arc.position.set(side * 0.1, -0.2, 1.13);
+const arcGeo = new THREE.TorusGeometry(0.16, 0.024, 8, 22, Math.PI);
+[-1, 1].forEach((sign) => {
+  const arc = new THREE.Mesh(arcGeo, mouthMat);
+  arc.rotation.set(0.15, sign * -0.35, Math.PI);
+  arc.position.set(sign * 0.14, -0.4, 1.18);
   cat.add(arc);
-}
+});
 
-const whiskerGeo = new THREE.CylinderGeometry(0.012, 0.007, 1.02, 6);
-whiskerGeo.translate(0, 0.51, 0);
-const whiskers = [
-  { y: 0.02, droop: -0.28 },
-  { y: -0.1, droop: 0.02 },
-  { y: -0.22, droop: 0.26 },
-];
-for (const side of [-1, 1]) {
-  for (const item of whiskers) {
-    const whisker = new THREE.Mesh(whiskerGeo, whiskerMat);
-    whisker.rotation.z = side === 1
-      ? -Math.PI / 2 - item.droop
-      : Math.PI / 2 + item.droop;
-    whisker.position.set(side * 0.7, item.y, 0.98);
-    cat.add(whisker);
-  }
+function addWhiskers(sign) {
+  const origin = new THREE.Vector3(sign * 0.58, -0.08, 1.12);
+  [-0.32, 0, 0.3].forEach((tilt) => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.007, 0.9, 6), whiskerMat);
+    const rotZ = sign < 0 ? Math.PI / 2 - tilt : -Math.PI / 2 + tilt;
+    w.rotation.z = rotZ;
+    w.position.set(
+      origin.x - Math.sin(rotZ) * 0.45,
+      origin.y + Math.cos(rotZ) * 0.45,
+      origin.z
+    );
+    cat.add(w);
+  });
 }
+addWhiskers(-1);
+addWhiskers(1);
 
-function resize() {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(width, height);
-  camera.aspect = width / height;
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
 
-resize();
-window.addEventListener('resize', resize);
 renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);

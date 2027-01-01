@@ -1,209 +1,135 @@
-// Babylon.js scene adapted from the Grok workspace's cat-scene.tsx.
-var createScene = function () {
-  const {
-    ArcRotateCamera,
-    Color3,
-    Color4,
-    HemisphericLight,
-    Mesh,
-    MeshBuilder,
-    Scene,
-    StandardMaterial,
-    Vector3
-  } = BABYLON;
-  const COATS = {
-    ginger: { fur: new Color3(0.86, 0.48, 0.22), accent: new Color3(0.95, 0.78, 0.55) },
-    gray: { fur: new Color3(0.55, 0.55, 0.58), accent: new Color3(0.78, 0.78, 0.8) },
-    calico: { fur: new Color3(0.92, 0.88, 0.82), accent: new Color3(0.22, 0.2, 0.18) },
-    black: { fur: new Color3(0.12, 0.11, 0.12), accent: new Color3(0.28, 0.26, 0.26) }
+function createScene() {
+  const scene = new BABYLON.Scene(engine);
+  scene.clearColor = new BABYLON.Color4(0.15, 0.08, 0.05, 1);
+  scene.metadata = { coat: "ginger", sleeping: false, spinning: false };
+
+  const cam = new BABYLON.ArcRotateCamera("cam", Math.PI * 0.72, 1.12, 8.2, new BABYLON.Vector3(0, 0.55, 0), scene);
+  cam.attachControl(canvas, true);
+  cam.fovMode = BABYLON.Camera.FOVMODE_HORIZONTAL_FIXED;
+  cam.fov = 0.68;
+  cam.lowerRadiusLimit = 3.5;
+  cam.upperRadiusLimit = 20;
+
+  const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.2, 1, 0.4), scene);
+  hemi.intensity = 0.48;
+  hemi.groundColor = new BABYLON.Color3(0.2, 0.14, 0.09);
+  const sun = new BABYLON.DirectionalLight("sun", new BABYLON.Vector3(-0.4, -1, -0.3), scene);
+  sun.position = new BABYLON.Vector3(4, 8, 3);
+  sun.intensity = 0.9;
+  sun.orthoLeft = sun.orthoBottom = -5;
+  sun.orthoRight = sun.orthoTop = 5;
+  sun.shadowMinZ = 0.1;
+  sun.shadowMaxZ = 24;
+
+  const ground = BABYLON.MeshBuilder.CreateGround("floor", { width: 16, height: 16 }, scene);
+  const gmat = new BABYLON.StandardMaterial("gmat", scene);
+  gmat.diffuseColor = new BABYLON.Color3(0.3, 0.2, 0.12);
+  gmat.specularColor = new BABYLON.Color3(0.02, 0.02, 0.02);
+  ground.material = gmat;
+  ground.receiveShadows = true;
+  const shadow = new BABYLON.ShadowGenerator(1024, sun);
+  shadow.useBlurExponentialShadowMap = true;
+  shadow.blurKernel = 20;
+  shadow.darkness = 0.4;
+
+  const cat = new BABYLON.TransformNode("cat", scene);
+  const coats = {
+    ginger: [new BABYLON.Color3(0.8, 0.42, 0.15), new BABYLON.Color3(0.45, 0.2, 0.07)],
+    gray: [new BABYLON.Color3(0.55, 0.55, 0.58), new BABYLON.Color3(0.3, 0.3, 0.33)],
+    calico: [new BABYLON.Color3(0.9, 0.75, 0.58), new BABYLON.Color3(0.16, 0.12, 0.1)],
+    black: [new BABYLON.Color3(0.09, 0.09, 0.1), new BABYLON.Color3(0.03, 0.03, 0.03)]
+  };
+  const mat = (name, color) => {
+    const m = new BABYLON.StandardMaterial(name, scene);
+    m.diffuseColor = color;
+    m.specularColor = new BABYLON.Color3(0.07, 0.07, 0.07);
+    return m;
+  };
+  const fur = mat("fur", coats.ginger[0]);
+  const dark = mat("dark", coats.ginger[1]);
+  const white = mat("white", new BABYLON.Color3(0.96, 0.91, 0.84));
+  const pink = mat("pink", new BABYLON.Color3(0.93, 0.48, 0.5));
+  const eyeMat = mat("eye", new BABYLON.Color3(0.32, 0.62, 0.2));
+  const pupilMat = mat("pupil", new BABYLON.Color3(0.04, 0.04, 0.04));
+  const whiskerMat = mat("whisker", new BABYLON.Color3(0.93, 0.9, 0.82));
+  const cast = (mesh, parent) => {
+    mesh.parent = parent || cat;
+    mesh.material = fur;
+    shadow.addShadowCaster(mesh);
+    return mesh;
+  };
+  const sphere = (name, opt, parent, pos, material) => {
+    const mesh = cast(BABYLON.MeshBuilder.CreateSphere(name, opt, scene), parent);
+    if (pos) mesh.position = pos;
+    if (material) mesh.material = material;
+    return mesh;
+  };
+  const tube = (name, opt, parent, pos, material) => {
+    const mesh = cast(BABYLON.MeshBuilder.CreateCylinder(name, opt, scene), parent);
+    if (pos) mesh.position = pos;
+    if (material) mesh.material = material;
+    return mesh;
   };
 
-  const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.12, 0.1, 0.09, 1);
-  scene.skipPointerMovePicking = true;
+  const body = sphere("body", { diameterX: 1.12, diameterY: 0.84, diameterZ: 1.62 }, cat, new BABYLON.Vector3(0, 0.78, 0));
+  for (let i = 0; i < 4; i++) sphere("stripe" + i, { diameterX: 1.14, diameterY: 0.15, diameterZ: 0.13 }, body, new BABYLON.Vector3(0, 0.28, -0.42 + i * 0.26), dark);
+  sphere("chest", { diameter: 0.48 }, body, new BABYLON.Vector3(0, -0.16, 0.5), white);
 
-  const camera = new ArcRotateCamera(
-    "cam",
-    -Math.PI / 2.2,
-    1.15,
-    6.4,
-    new Vector3(0, 0.7, 0),
-    scene
-  );
-  camera.lowerRadiusLimit = 3.2;
-  camera.upperRadiusLimit = 12;
-  camera.lowerBetaLimit = 0.35;
-  camera.upperBetaLimit = 1.45;
-  camera.wheelPrecision = 40;
-  camera.attachControl(canvas, true);
-  camera.maxZ = 40;
-
-  // Widen the vertical view on narrow screens to keep the head and tail in frame.
-  const originalFov = camera.fov;
-  function fitPortrait() {
-    const aspect = engine.getAspectRatio(camera);
-    camera.fov = aspect < 0.74
-      ? 2 * Math.atan(Math.tan(originalFov / 2) * 0.74 / aspect)
-      : originalFov;
-  }
-  fitPortrait();
-  const resizeObserver = engine.onResizeObservable.add(fitPortrait);
-  scene.onDisposeObservable.add(() => engine.onResizeObservable.remove(resizeObserver));
-
-  const key = new HemisphericLight("hemi", new Vector3(0.4, 1, 0.2), scene);
-  key.intensity = 1.05;
-  key.groundColor = new Color3(0.25, 0.18, 0.12);
-
-  const furMat = new StandardMaterial("fur", scene);
-  const accentMat = new StandardMaterial("accent", scene);
-  const pink = new StandardMaterial("pink", scene);
-  pink.diffuseColor = new Color3(1, 0.62, 0.68);
-  const eyeWhite = new StandardMaterial("eyeW", scene);
-  eyeWhite.diffuseColor = new Color3(0.96, 0.95, 0.9);
-  const pupil = new StandardMaterial("pupil", scene);
-  pupil.diffuseColor = new Color3(0.05, 0.05, 0.06);
-  const noseMat = new StandardMaterial("nose", scene);
-  noseMat.diffuseColor = new Color3(0.95, 0.45, 0.5);
-
-  const ground = MeshBuilder.CreateGround("ground", { width: 16, height: 16 }, scene);
-  const groundMat = new StandardMaterial("groundMat", scene);
-  groundMat.diffuseColor = new Color3(0.42, 0.32, 0.22);
-  ground.material = groundMat;
-  ground.isPickable = false;
-  ground.freezeWorldMatrix();
-  groundMat.freeze();
-
-  const root = new Mesh("cat", scene);
-
-  const body = MeshBuilder.CreateSphere(
-    "body",
-    { diameterX: 1.7, diameterY: 1.05, diameterZ: 1.15, segments: 16 },
-    scene
-  );
-  body.parent = root;
-  body.position.y = 0.62;
-  body.material = furMat;
-
-  const head = MeshBuilder.CreateSphere("head", { diameter: 0.92, segments: 16 }, scene);
-  head.parent = root;
-  head.position = new Vector3(0.95, 0.95, 0);
-  head.material = furMat;
-
-  const muzzle = MeshBuilder.CreateSphere(
-    "muzzle",
-    { diameterX: 0.38, diameterY: 0.3, diameterZ: 0.42, segments: 10 },
-    scene
-  );
-  muzzle.parent = head;
-  muzzle.position = new Vector3(0.38, -0.08, 0);
-  muzzle.material = accentMat;
-
-  const nose = MeshBuilder.CreateSphere("nose", { diameter: 0.1, segments: 8 }, scene);
-  nose.parent = head;
-  nose.position = new Vector3(0.55, -0.02, 0);
-  nose.material = noseMat;
-
-  const makeEar = (name, z) => {
-    const ear = MeshBuilder.CreateCylinder(
-      name,
-      { height: 0.42, diameterTop: 0, diameterBottom: 0.32, tessellation: 5 },
-      scene
-    );
-    ear.parent = head;
-    ear.position = new Vector3(-0.05, 0.42, z);
-    ear.rotation.z = -0.35;
-    ear.rotation.x = z > 0 ? -0.25 : 0.25;
-    ear.material = furMat;
-    const inner = MeshBuilder.CreateCylinder(
-      name + "In",
-      { height: 0.28, diameterTop: 0, diameterBottom: 0.18, tessellation: 5 },
-      scene
-    );
-    inner.parent = ear;
-    inner.position.y = -0.02;
-    inner.material = pink;
-    return ear;
-  };
-  makeEar("earL", 0.22);
-  makeEar("earR", -0.22);
-
-  const makeEye = (name, z) => {
-    const white = MeshBuilder.CreateSphere(name, { diameter: 0.16, segments: 8 }, scene);
-    white.parent = head;
-    white.position = new Vector3(0.38, 0.12, z);
-    white.material = eyeWhite;
-    const p = MeshBuilder.CreateSphere(name + "p", { diameter: 0.08, segments: 6 }, scene);
-    p.parent = white;
-    p.position = new Vector3(0.05, 0, 0);
-    p.material = pupil;
-  };
-  makeEye("eyeL", 0.16);
-  makeEye("eyeR", -0.16);
-
-  const makeLeg = (name, x, z) => {
-    const leg = MeshBuilder.CreateCylinder(
-      name,
-      { height: 0.55, diameter: 0.22, tessellation: 10 },
-      scene
-    );
-    leg.parent = root;
-    leg.position = new Vector3(x, 0.28, z);
-    leg.material = furMat;
-    return leg;
-  };
-  const legs = [
-    makeLeg("fl", 0.45, 0.32),
-    makeLeg("fr", 0.45, -0.32),
-    makeLeg("bl", -0.45, 0.32),
-    makeLeg("br", -0.45, -0.32)
-  ];
-
-  const tail = MeshBuilder.CreateCylinder(
-    "tail",
-    { height: 1.15, diameter: 0.16, tessellation: 8 },
-    scene
-  );
-  tail.parent = root;
-  tail.position = new Vector3(-0.95, 0.85, 0);
-  tail.rotation.z = Math.PI / 2.4;
-  tail.material = furMat;
-
-  const applyCoat = (c) => {
-    const pal = COATS[c];
-    furMat.diffuseColor = pal.fur;
-    accentMat.diffuseColor = pal.accent;
-  };
-  const state = { coat: "ginger", sleeping: false, spinning: false };
-  scene.metadata = state;
-  applyCoat(state.coat);
-
-  const parts = scene.meshes.filter((m) => m !== ground);
-  for (const m of parts) m.isPickable = false;
-
-  let t = 0;
-
-  scene.onBeforeRenderObservable.add(() => {
-    const dt = Math.min(engine.getDeltaTime() / 1000, 0.05);
-    t += dt;
-    applyCoat(state.coat);
-    const sleep = state.sleeping;
-    const sway = Math.sin(t * (sleep ? 1.2 : 3.2));
-    tail.rotation.y = sway * (sleep ? 0.15 : 0.55);
-    tail.rotation.z = Math.PI / 2.4 + sway * 0.08;
-    head.rotation.y = sleep ? 0.15 : Math.sin(t * 0.8) * 0.12;
-    head.rotation.z = sleep ? 0.35 : Math.sin(t * 1.4) * 0.04;
-    const crouch = sleep ? 0.22 : 0;
-    body.scaling.y = 1 - crouch * 0.6;
-    body.position.y = 0.62 - crouch * 0.25;
-    head.position.y = 0.95 - crouch * 0.35;
-    for (const leg of legs) {
-      leg.scaling.y = 1 - crouch;
-      leg.position.y = 0.28 - crouch * 0.12;
-    }
-    if (state.spinning && !sleep) {
-      root.rotation.y += dt * 0.9;
-    }
+  const head = new BABYLON.TransformNode("head", scene);
+  head.parent = cat;
+  head.position = new BABYLON.Vector3(0, 1.08, 0.8);
+  sphere("skull", { diameter: 0.76 }, head, BABYLON.Vector3.Zero());
+  sphere("muzzle", { diameterX: 0.36, diameterY: 0.24, diameterZ: 0.26 }, head, new BABYLON.Vector3(0, -0.12, 0.3), white);
+  sphere("nose", { diameter: 0.09 }, head, new BABYLON.Vector3(0, -0.01, 0.4), pink);
+  const blink = [];
+  [-1, 1].forEach((side, i) => {
+    tube("ear" + i, { height: 0.3, diameterBottom: 0.2, diameterTop: 0, tessellation: 8 }, head, new BABYLON.Vector3(side * 0.2, 0.36, -0.02));
+    tube("earIn" + i, { height: 0.16, diameterBottom: 0.08, diameterTop: 0, tessellation: 8 }, head, new BABYLON.Vector3(side * 0.17, 0.34, 0.05), pink);
+    blink.push(sphere("eye" + i, { diameter: 0.13 }, head, new BABYLON.Vector3(side * 0.15, 0.06, 0.32), eyeMat));
+    blink.push(sphere("pupil" + i, { diameterX: 0.04, diameterY: 0.09, diameterZ: 0.03 }, head, new BABYLON.Vector3(side * 0.15, 0.05, 0.38), pupilMat));
   });
+  for (let i = 0; i < 6; i++) {
+    const side = i < 3 ? 1 : -1, row = i % 3;
+    const w = tube("whisker" + i, { height: 0.4, diameter: 0.012, tessellation: 5 }, head, new BABYLON.Vector3(side * 0.22, -0.08 - row * 0.045, 0.3), whiskerMat);
+    w.rotation.z = Math.PI / 2;
+    w.rotation.y = side * (0.4 - row * 0.25);
+  }
 
+  const legs = [[-0.28, 0.4], [0.28, 0.4], [-0.26, -0.48], [0.26, -0.48]].map((p, i) => {
+    const leg = tube("leg" + i, { height: 0.48, diameter: 0.15, tessellation: 10 }, cat, new BABYLON.Vector3(p[0], 0.3, p[1]));
+    sphere("paw" + i, { diameterX: 0.18, diameterY: 0.09, diameterZ: 0.2 }, cat, new BABYLON.Vector3(p[0], 0.055, p[1] + 0.03), white);
+    return leg;
+  });
+  const tail = new BABYLON.TransformNode("tail", scene);
+  tail.parent = cat;
+  tail.position = new BABYLON.Vector3(0, 0.84, -0.8);
+  const tailMesh = tube("tailMesh", { height: 0.78, diameter: 0.11, tessellation: 10 }, tail, new BABYLON.Vector3(0, 0.3, 0.08));
+  tailMesh.rotation.x = -1.05;
+  sphere("tailTip", { diameter: 0.15 }, tail, new BABYLON.Vector3(0, 0.58, 0.34), dark);
+
+  let time = 0, coat = "";
+  scene.onBeforeRenderObservable.add(() => {
+    const dt = engine.getDeltaTime() * 0.001;
+    time += dt;
+    const md = scene.metadata;
+    const key = coats[md.coat] ? md.coat : "ginger";
+    if (key !== coat) {
+      coat = key;
+      fur.diffuseColor = coats[key][0];
+      dark.diffuseColor = coats[key][1];
+    }
+    const sleep = !!md.sleeping;
+    if (md.spinning && !sleep) cat.rotation.y += dt * 0.5;
+    const drop = sleep ? 0.28 : 0;
+    body.position.y = BABYLON.Scalar.Lerp(body.position.y, 0.78 - drop, 0.1);
+    head.position.y = BABYLON.Scalar.Lerp(head.position.y, 1.08 - drop * 1.15, 0.1);
+    tail.position.y = BABYLON.Scalar.Lerp(tail.position.y, 0.84 - drop * 0.7, 0.1);
+    head.rotation.y = sleep ? 0.25 : Math.sin(time * 0.85) * 0.3;
+    head.rotation.x = sleep ? 0.45 : Math.sin(time * 0.7) * 0.07;
+    tail.rotation.y = sleep ? 0.35 : Math.sin(time * 2.2) * 0.55;
+    tail.rotation.z = sleep ? 1.1 : Math.sin(time * 2.2) * 0.12;
+    legs.forEach((leg) => { leg.scaling.y = BABYLON.Scalar.Lerp(leg.scaling.y, sleep ? 0.42 : 1, 0.1); });
+    blink.forEach((part) => { part.scaling.y = sleep ? 0.12 : 1; });
+  });
   return scene;
-};
+}

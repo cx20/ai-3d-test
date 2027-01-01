@@ -1,160 +1,159 @@
 function createScene() {
-  const scene = new BABYLON.Scene(engine);
-  scene.clearColor = new BABYLON.Color4(0.16, 0.17, 0.2, 1);
+    const scene = new BABYLON.Scene(engine);
+    scene.clearColor = new BABYLON.Color4(0.46, 0.58, 0.66, 1);
 
-  const camera = new BABYLON.ArcRotateCamera(
-    "camera",
-    -Math.PI / 2,
-    Math.PI / 2.05,
-    5.5,
-    new BABYLON.Vector3(0, 0.12, 0),
-    scene
-  );
-  camera.attachControl(canvas, true);
-  camera.lowerRadiusLimit = 2.4;
-  camera.upperRadiusLimit = 16;
-  camera.wheelPrecision = 40;
+    const camera = new BABYLON.ArcRotateCamera(
+        "cam", Math.PI / 2, 1.42, 5,
+        new BABYLON.Vector3(0, 0.32, 0), scene
+    );
+    camera.attachControl(canvas, true);
+    camera.lowerRadiusLimit = 2.8;
+    camera.upperRadiusLimit = 12;
+    camera.wheelPrecision = 45;
+    camera.panningSensibility = 70;
+    camera.minZ = 0.05;
 
-  const key = new BABYLON.DirectionalLight("key", new BABYLON.Vector3(0.45, -0.65, -1), scene);
-  key.intensity = 0.78;
-  const fill = new BABYLON.DirectionalLight("fill", new BABYLON.Vector3(-0.7, -0.15, -0.4), scene);
-  fill.intensity = 0.28;
-  const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0, 1, 0.2), scene);
-  hemi.intensity = 0.38;
-  hemi.diffuse = new BABYLON.Color3(1, 0.96, 0.88);
-  hemi.groundColor = new BABYLON.Color3(0.32, 0.2, 0.1);
+    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.15, 1, 0.25), scene);
+    hemi.intensity = 0.4;
+    hemi.groundColor = new BABYLON.Color3(0.28, 0.22, 0.18);
 
-  const faceColor = new BABYLON.Color3(1, 0.8, 0.3);
-  const markColor = new BABYLON.Color3(0.82, 0.48, 0.16);
-  const darkColor = new BABYLON.Color3(0.28, 0.16, 0.08);
-  const noseColor = new BABYLON.Color3(0.9, 0.45, 0.18);
+    const sun = new BABYLON.DirectionalLight("sun", new BABYLON.Vector3(0.35, -0.75, -1), scene);
+    sun.intensity = 0.9;
+    sun.position = new BABYLON.Vector3(-1.5, 3.5, 4);
 
-  function mat(name, color) {
-    const m = new BABYLON.StandardMaterial(name, scene);
-    m.diffuseColor = color;
-    m.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
-    m.specularPower = 24;
-    return m;
-  }
+    const fill = new BABYLON.DirectionalLight("fill", new BABYLON.Vector3(-0.6, -0.25, -0.35), scene);
+    fill.intensity = 0.28;
+    fill.diffuse = new BABYLON.Color3(0.75, 0.82, 0.95);
 
-  const faceMat = mat("faceMat", faceColor);
-  const markMat = mat("markMat", markColor);
-  const darkMat = mat("darkMat", darkColor);
-  const noseMat = mat("noseMat", noseColor);
+    const mat = (hex, emit = 0.1) => {
+        const m = new BABYLON.StandardMaterial(hex, scene);
+        const c = BABYLON.Color3.FromHexString(hex);
+        m.diffuseColor = c;
+        m.emissiveColor = c.scale(emit);
+        m.specularColor = new BABYLON.Color3(0.05, 0.045, 0.04);
+        m.specularPower = 24;
+        return m;
+    };
 
-  function alignY(mesh, dir) {
-    const d = dir.clone().normalize();
-    const dot = BABYLON.Vector3.Dot(BABYLON.Axis.Y, d);
-    if (dot > 0.9999) {
-      mesh.rotationQuaternion = BABYLON.Quaternion.Identity();
-    } else if (dot < -0.9999) {
-      mesh.rotationQuaternion = BABYLON.Quaternion.RotationAxis(BABYLON.Axis.X, Math.PI);
-    } else {
-      const axis = BABYLON.Vector3.Cross(BABYLON.Axis.Y, d).normalize();
-      mesh.rotationQuaternion = BABYLON.Quaternion.RotationAxis(axis, Math.acos(dot));
-    }
-    return mesh;
-  }
+    const fur = mat("#FFCC4D");
+    const stripeMat = mat("#CC7424", 0.06);
+    const earInMat = mat("#F4B4C0");
+    const eyeMat = mat("#1A120E", 0.02);
+    const noseMat = mat("#E8897A", 0.08);
+    const mouthMat = mat("#5C3B28", 0.04);
+    const whiskerMat = mat("#C4A06A", 0.05);
 
-  const headR = 1.16;
-  const head = BABYLON.MeshBuilder.CreateIcoSphere("head", {
-    radius: headR,
-    subdivisions: 1,
-    flat: true
-  }, scene);
-  head.material = faceMat;
-
-  function onFace(x, y, lift) {
-    const z = Math.sqrt(Math.max(headR * headR - x * x - y * y, 0.02));
-    const n = new BABYLON.Vector3(x, y, z).normalize();
-    return new BABYLON.Vector3(x, y, z).add(n.scale(lift));
-  }
-
-  function cone(name, height, diameter, material) {
-    const mesh = BABYLON.MeshBuilder.CreateCylinder(name, {
-      height: height,
-      diameterTop: 0,
-      diameterBottom: diameter,
-      tessellation: 3
+    const face = BABYLON.MeshBuilder.CreateIcoSphere("face", {
+        radius: 1, subdivisions: 1, flat: true
     }, scene);
-    mesh.material = material;
-    mesh.convertToFlatShadedMesh();
-    return mesh;
-  }
+    face.material = fur;
+    face.convertToFlatShadedMesh();
 
-  function prism(name, height, diameter, material) {
-    const mesh = BABYLON.MeshBuilder.CreateCylinder(name, {
-      height: height,
-      diameterTop: diameter,
-      diameterBottom: diameter,
-      tessellation: 3
-    }, scene);
-    mesh.material = material;
-    mesh.convertToFlatShadedMesh();
-    return mesh;
-  }
+    const cone = (name, height, bottom) => {
+        const mesh = BABYLON.MeshBuilder.CreateCylinder(name, {
+            height, diameterTop: 0, diameterBottom: bottom, tessellation: 3
+        }, scene);
+        mesh.convertToFlatShadedMesh();
+        return mesh;
+    };
 
-  [-1, 1].forEach(function (side) {
-    const dir = new BABYLON.Vector3(side * 0.48, 1, 0.05).normalize();
-    const base = new BABYLON.Vector3(side * 0.52, 0.82, -0.02);
-    const ear = cone("ear" + side, 0.86, 0.6, faceMat);
-    ear.position = base.add(dir.scale(0.4));
-    alignY(ear, dir);
+    const pointUp = (mesh, from, to) => {
+        const dir = to.subtract(from).normalize();
+        const axis = BABYLON.Vector3.Cross(BABYLON.Vector3.Up(), dir);
+        if (axis.lengthSquared() < 1e-8) {
+            mesh.rotationQuaternion = BABYLON.Quaternion.RotationAxis(
+                BABYLON.Axis.X, dir.y > 0 ? 0 : Math.PI
+            );
+            return;
+        }
+        axis.normalize();
+        const dot = Math.min(1, Math.max(-1, BABYLON.Vector3.Dot(BABYLON.Vector3.Up(), dir)));
+        mesh.rotationQuaternion = BABYLON.Quaternion.RotationAxis(axis, Math.acos(dot));
+    };
 
-    const innerDir = dir.add(new BABYLON.Vector3(0, -0.05, 0.55)).normalize();
-    const inner = cone("earIn" + side, 0.46, 0.3, markMat);
-    inner.position = base.add(new BABYLON.Vector3(0, 0.16, 0.1)).add(innerDir.scale(0.32));
-    alignY(inner, innerDir);
-  });
+    // 三角の耳
+    [-1, 1].forEach((side) => {
+        const ear = cone("ear" + side, 0.9, 0.76);
+        ear.material = fur;
+        ear.position.set(side * 0.6, 0.96, 0.06);
+        ear.rotation.set(-0.18, Math.PI / 6, side * -0.48);
 
-  [[-0.3, 0.66, -0.55], [0, 0.72, 0], [0.3, 0.66, 0.55]].forEach(function (s, i) {
-    const stripe = cone("stripe" + i, 0.34, 0.2, markMat);
-    stripe.scaling = new BABYLON.Vector3(0.7, 1, 0.42);
-    stripe.position = onFace(s[0], s[1], 0.07);
-    alignY(stripe, new BABYLON.Vector3(Math.sin(s[2]) * 0.65, 0.85, 0.35));
-  });
-
-  [-1, 1].forEach(function (side) {
-    const eye = BABYLON.MeshBuilder.CreateIcoSphere("eye" + side, {
-      radius: 0.15,
-      subdivisions: 1,
-      flat: true
-    }, scene);
-    eye.material = darkMat;
-    eye.scaling = new BABYLON.Vector3(0.82, 1.15, 0.5);
-    eye.position = onFace(side * 0.38, 0.14, 0.07);
-  });
-
-  const nose = cone("nose", 0.2, 0.2, noseMat);
-  nose.position = onFace(0, -0.05, 0.1);
-  alignY(nose, new BABYLON.Vector3(0, -0.55, 1));
-
-  const mouth = [
-    [-0.32, -0.2],
-    [-0.16, -0.4],
-    [0, -0.18],
-    [0.16, -0.4],
-    [0.32, -0.2]
-  ].map(function (p) {
-    return onFace(p[0], p[1], 0.07);
-  });
-  for (let i = 0; i < mouth.length - 1; i++) {
-    const a = mouth[i];
-    const b = mouth[i + 1];
-    const piece = prism("mouth" + i, BABYLON.Vector3.Distance(a, b), 0.07, darkMat);
-    piece.position = a.add(b).scale(0.5);
-    alignY(piece, b.subtract(a));
-  }
-
-  [-1, 1].forEach(function (side) {
-    [[0.08, 0.22], [-0.08, 0.02], [-0.24, -0.2]].forEach(function (w, i) {
-      const a = onFace(side * 0.48, w[0], 0.05);
-      const b = new BABYLON.Vector3(side * 1.48, w[0] + w[1] * 0.35, a.z - 0.08);
-      const whisker = prism("whisker" + side + i, BABYLON.Vector3.Distance(a, b), 0.035, darkMat);
-      whisker.position = a.add(b).scale(0.5);
-      alignY(whisker, b.subtract(a));
+        const inner = cone("in" + side, 0.5, 0.4);
+        inner.material = earInMat;
+        inner.parent = ear;
+        inner.position.set(0, -0.05, 0.22);
+        inner.scaling.set(0.7, 0.6, 0.7);
     });
-  });
 
-  return scene;
+    // 額の縞
+    [
+        [-0.2, 0.44, 0.94, 0.5, -0.4],
+        [0, 0.55, 0.9, 0, -0.25],
+        [0.2, 0.44, 0.94, -0.5, -0.4]
+    ].forEach((s, i) => {
+        const mark = cone("stripe" + i, 0.34, 0.18);
+        mark.material = stripeMat;
+        mark.position.set(s[0], s[1], s[2]);
+        mark.rotation.set(s[4], Math.PI / 6, s[3]);
+    });
+
+    // 黒い目
+    [-1, 1].forEach((side) => {
+        const eye = BABYLON.MeshBuilder.CreateIcoSphere("eye" + side, {
+            radius: 0.15, subdivisions: 1, flat: true
+        }, scene);
+        eye.convertToFlatShadedMesh();
+        eye.material = eyeMat;
+        eye.position.set(side * 0.33, 0.1, 1.02);
+        eye.scaling.set(0.92, 1.18, 0.72);
+        eye.rotation.z = side * -0.12;
+    });
+
+    // 小さな鼻
+    const nose = cone("nose", 0.16, 0.22);
+    nose.material = noseMat;
+    nose.position.set(0, -0.08, 1.02);
+    nose.rotation.set(-1.05, Math.PI / 6, 0);
+
+    // ω形の口
+    const mouthPts = [
+        new BABYLON.Vector3(-0.3, -0.16, 1),
+        new BABYLON.Vector3(-0.17, -0.38, 1),
+        new BABYLON.Vector3(0, -0.18, 1.05),
+        new BABYLON.Vector3(0.17, -0.38, 1),
+        new BABYLON.Vector3(0.3, -0.16, 1)
+    ];
+    for (let i = 0; i < mouthPts.length - 1; i++) {
+        const a = mouthPts[i];
+        const b = mouthPts[i + 1];
+        const seg = BABYLON.MeshBuilder.CreateCylinder("mouth" + i, {
+            height: BABYLON.Vector3.Distance(a, b),
+            diameterTop: 0.065,
+            diameterBottom: 0.065,
+            tessellation: 3
+        }, scene);
+        seg.material = mouthMat;
+        seg.convertToFlatShadedMesh();
+        seg.position = a.add(b).scale(0.5);
+        pointUp(seg, a, b);
+    }
+
+    // 左右のひげ
+    const whisk = [
+        { y: 0.06, tipY: 0.28, tipZ: 0.62 },
+        { y: -0.06, tipY: -0.04, tipZ: 0.7 },
+        { y: -0.18, tipY: -0.38, tipZ: 0.58 }
+    ];
+    [-1, 1].forEach((side) => {
+        whisk.forEach((w, i) => {
+            const root = new BABYLON.Vector3(side * 0.72, w.y, 0.74);
+            const tip = new BABYLON.Vector3(side * 1.68, w.tipY, w.tipZ);
+            const hair = cone("whisk" + side + i, BABYLON.Vector3.Distance(root, tip), 0.04);
+            hair.material = whiskerMat;
+            hair.position = root.add(tip).scale(0.5);
+            pointUp(hair, root, tip);
+        });
+    });
+
+    return scene;
 }
