@@ -31,3 +31,19 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/car/history/01/html/index.html" title="[three.js][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/threejs/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Claude Opus 5.6 + WebGL 2
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgl/car/history/01/html/index.html" title="[WebGL 2][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgl/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Claude Opus 5.6 + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/car/history/01/html/index.html" title="[WebGPU][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
