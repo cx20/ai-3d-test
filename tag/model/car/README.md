@@ -48,6 +48,22 @@
 </tr>
 </table>
 
+### Claude Opus 5.6 + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/car/history/01/html/index.html" title="[PlayCanvas][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/playcanvas/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Claude Opus 5.6 + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/rhodonite/car/history/01/html/index.html" title="[Rhodonite][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/rhodonite/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Claude Opus 5.6 + WebGL 2
 
 <table>
