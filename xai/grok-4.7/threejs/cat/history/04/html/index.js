@@ -1,578 +1,221 @@
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const canvas = document.querySelector("canvas");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+const canvas = document.querySelector('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.style.cssText = 'margin:0;background:#070b16;overflow:hidden';
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070b16);
-scene.fog = new THREE.Fog(0x070b16, 7.5, 18);
-
-const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 80);
-camera.position.set(0.12, 0.74, 3.02);
-
+scene.fog = new THREE.Fog(0x070b16, 12, 32);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+camera.position.set(0.1, 1.92, 4.45);
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0.06, 0.5, 0);
+controls.target.set(0, 1.82, 0);
 controls.enableDamping = true;
-controls.dampingFactor = 0.065;
-controls.minDistance = 1.45;
-controls.maxDistance = 7.5;
-controls.minPolarAngle = 0.28;
-controls.maxPolarAngle = Math.PI * 0.52;
-controls.update();
-
-scene.add(makeSky());
-scene.add(makeStars());
-
-const moon = new THREE.Mesh(
-  new THREE.SphereGeometry(0.42, 32, 24),
-  new THREE.MeshBasicMaterial({ color: 0xfff3cf, fog: false })
-);
-moon.position.set(-1.35, 1.92, -2.55);
-scene.add(moon);
-
-const halo = new THREE.Mesh(
-  new THREE.RingGeometry(0.5, 0.95, 48),
-  new THREE.MeshBasicMaterial({
-    color: 0xffe2a4,
-    transparent: true,
-    opacity: 0.28,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    fog: false,
-  })
-);
-halo.position.copy(moon.position);
-scene.add(halo);
-
-const hemi = new THREE.HemisphereLight(0x243454, 0x100e0c, 0.55);
-scene.add(hemi);
-
-const moonLight = new THREE.DirectionalLight(0xc9d7ff, 1.85);
-moonLight.position.set(-4.2, 6.2, 2.4);
-moonLight.castShadow = true;
-moonLight.shadow.mapSize.set(2048, 2048);
-moonLight.shadow.camera.near = 0.5;
-moonLight.shadow.camera.far = 18;
-moonLight.shadow.camera.left = -4.5;
-moonLight.shadow.camera.right = 4.5;
-moonLight.shadow.camera.top = 4.5;
-moonLight.shadow.camera.bottom = -4.5;
-moonLight.shadow.bias = -0.00035;
-moonLight.target.position.set(0, 0.35, 0);
-scene.add(moonLight, moonLight.target);
-
-const rim = new THREE.DirectionalLight(0xffe3b0, 2.6);
-rim.position.set(0.4, 2.4, -4.2);
-scene.add(rim);
-
-const fill = new THREE.DirectionalLight(0x7e92b8, 0.38);
-fill.position.set(1.6, 1.1, 3.4);
-scene.add(fill);
-
-const moonPoint = new THREE.PointLight(0xffe7b8, 6, 14, 2);
-moonPoint.position.copy(moon.position);
-scene.add(moonPoint);
-
-const furMat = new THREE.MeshPhysicalMaterial({
-  color: 0x0c0c0f,
-  roughness: 0.58,
-  metalness: 0.04,
-  sheen: 1,
-  sheenColor: new THREE.Color(0x9a917f),
-  sheenRoughness: 0.42,
-});
-const bellyMat = furMat.clone();
-bellyMat.color = new THREE.Color(0x17161c);
-const innerEarMat = new THREE.MeshStandardMaterial({ color: 0x4a2b34, roughness: 0.72 });
-const noseMat = new THREE.MeshPhysicalMaterial({
-  color: 0x241016,
-  roughness: 0.28,
-  metalness: 0.02,
-  clearcoat: 0.7,
-  clearcoatRoughness: 0.18,
-});
-const eyeMat = new THREE.MeshPhysicalMaterial({
-  color: 0xffc83d,
-  emissive: 0xffb000,
-  emissiveIntensity: 0.9,
-  roughness: 0.16,
-  metalness: 0.04,
-  clearcoat: 1,
-  clearcoatRoughness: 0.06,
-});
-const pupilMat = new THREE.MeshBasicMaterial({ color: 0x070608 });
-const catchMat = new THREE.MeshBasicMaterial({ color: 0xfff6df });
-const whiskerMat = new THREE.MeshStandardMaterial({
-  color: 0xd5cfc4,
-  roughness: 0.45,
-  metalness: 0.05,
-});
-const outlineMat = new THREE.MeshBasicMaterial({
-  color: 0xffe1aa,
-  side: THREE.BackSide,
-  transparent: true,
-  opacity: 0.26,
-  depthWrite: false,
-  blending: THREE.AdditiveBlending,
-});
-
-function addOutline(mesh, scale = 1.045) {
-  const shell = new THREE.Mesh(mesh.geometry, outlineMat);
-  shell.scale.setScalar(scale);
-  shell.castShadow = false;
-  shell.receiveShadow = false;
-  mesh.add(shell);
-  return mesh;
-}
-
-function furMesh(geometry, material = furMat, outline = 1.04) {
-  const mesh = new THREE.Mesh(geometry, material);
-  if (outline) addOutline(mesh, outline);
-  return mesh;
-}
-
-const whiskerPivots = [];
-const tailSegs = [];
-const legs = [];
-const eyes = [];
-
-const cat = new THREE.Group();
-const body = new THREE.Group();
-cat.add(body);
-scene.add(cat);
-
-const torso = furMesh(new THREE.SphereGeometry(0.34, 28, 20));
-torso.scale.set(1.55, 0.92, 0.78);
-torso.position.set(0.02, 0.6, 0);
-body.add(torso);
-
-const chest = furMesh(new THREE.SphereGeometry(0.22, 24, 18));
-chest.scale.set(1.05, 0.92, 0.82);
-chest.position.set(0.36, 0.56, 0);
-body.add(chest);
-
-const belly = furMesh(new THREE.SphereGeometry(0.2, 20, 16), bellyMat, 0);
-belly.scale.set(1.15, 0.72, 0.7);
-belly.position.set(0.05, 0.5, 0);
-body.add(belly);
-
-const rump = furMesh(new THREE.SphereGeometry(0.24, 24, 18));
-rump.scale.set(1.05, 0.98, 0.86);
-rump.position.set(-0.4, 0.62, 0);
-body.add(rump);
-
-const neck = furMesh(new THREE.SphereGeometry(0.12, 16, 12));
-neck.scale.set(1.15, 1.05, 0.9);
-neck.position.set(0.52, 0.7, 0);
-body.add(neck);
-
-const head = new THREE.Group();
-head.position.set(0.74, 0.9, 0);
-body.add(head);
-
-const cranium = furMesh(new THREE.SphereGeometry(0.2, 28, 20));
-cranium.scale.set(1.05, 0.96, 0.92);
-head.add(cranium);
-
-const cheek = furMesh(new THREE.SphereGeometry(0.1, 16, 12), furMat, 0);
-cheek.scale.set(1.1, 0.85, 1.15);
-cheek.position.set(0.08, -0.04, 0);
-head.add(cheek);
-
-const muzzle = furMesh(new THREE.SphereGeometry(0.09, 18, 14), bellyMat, 1.03);
-muzzle.scale.set(1.25, 0.78, 0.95);
-muzzle.position.set(0.16, -0.07, 0.015);
-head.add(muzzle);
-
-const nose = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), noseMat);
-nose.scale.set(1.05, 0.75, 0.8);
-nose.position.set(0.268, -0.055, 0.02);
-head.add(nose);
-
-function makeEye(z) {
-  const socket = new THREE.Mesh(
-    new THREE.SphereGeometry(0.048, 16, 12),
-    new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.6 })
-  );
-  socket.scale.set(1.05, 0.82, 0.55);
-  socket.position.set(0.1, 0.03, z);
-  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 14), eyeMat);
-  eye.scale.set(1.12, 0.78, 0.52);
-  eye.position.set(0.012, 0, 0.012 * Math.sign(z || 1));
-  const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), pupilMat);
-  pupil.scale.set(0.45, 1.7, 0.35);
-  pupil.position.set(0.02, 0, 0.02);
-  const catchLight = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), catchMat);
-  catchLight.position.set(0.012, 0.012, 0.026);
-  eye.add(pupil, catchLight);
-  socket.add(eye);
-  head.add(socket);
-  eyes.push(eye);
-}
-makeEye(0.1);
-makeEye(-0.1);
-
-function makeEar(z, tilt) {
-  const ear = new THREE.Group();
-  ear.position.set(-0.02, 0.15, z);
-  ear.rotation.z = tilt;
-  ear.rotation.y = z > 0 ? -0.25 : 0.25;
-  const outer = furMesh(new THREE.ConeGeometry(0.075, 0.2, 4), furMat, 1.05);
-  outer.rotation.y = Math.PI / 4;
-  const inner = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 4), innerEarMat);
-  inner.rotation.y = Math.PI / 4;
-  inner.position.set(0.015, -0.02, 0.01 * Math.sign(z));
-  ear.add(outer, inner);
-  const tuft = furMesh(new THREE.ConeGeometry(0.012, 0.05, 4), furMat, 0);
-  tuft.position.set(0, 0.11, 0);
-  ear.add(tuft);
-  head.add(ear);
-  return ear;
-}
-const earL = makeEar(0.07, -0.18);
-const earR = makeEar(-0.07, 0.18);
-
-function addWhiskers(zSign) {
-  const origin = new THREE.Group();
-  origin.position.set(0.2, -0.07, 0.05 * zSign);
-  for (let i = 0; i < 4; i++) {
-    const len = 0.3 + (i % 2) * 0.07;
-    const hair = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0015, len, 4), whiskerMat);
-    hair.rotation.z = Math.PI / 2;
-    hair.position.x = len / 2;
-    const pivot = new THREE.Group();
-    pivot.rotation.z = (i - 1.5) * 0.14;
-    pivot.rotation.y = zSign * (0.42 + i * 0.1);
-    pivot.userData.baseZ = pivot.rotation.z;
-    pivot.userData.baseY = pivot.rotation.y;
-    pivot.add(hair);
-    origin.add(pivot);
-    whiskerPivots.push(pivot);
-  }
-  head.add(origin);
-}
-addWhiskers(1);
-addWhiskers(-1);
-
-function makeLeg(x, z, front) {
-  const upperLen = front ? 0.28 : 0.3;
-  const lowerLen = front ? 0.26 : 0.28;
-  const hip = new THREE.Group();
-  hip.position.set(x, 0.58, z);
-  const upper = furMesh(new THREE.CapsuleGeometry(front ? 0.045 : 0.05, upperLen * 0.72, 4, 8), furMat, 1.03);
-  upper.position.y = -upperLen * 0.42;
-  const knee = new THREE.Group();
-  knee.position.y = -upperLen;
-  const lower = furMesh(new THREE.CapsuleGeometry(front ? 0.034 : 0.032, lowerLen * 0.7, 3, 8), furMat, 1.03);
-  lower.position.y = -lowerLen * 0.4;
-  const paw = furMesh(new THREE.SphereGeometry(0.046, 12, 10), furMat, 1.03);
-  paw.scale.set(1.2, 0.5, 0.78);
-  paw.position.y = -lowerLen;
-  paw.position.x = 0.015;
-  const bean = new THREE.Mesh(
-    new THREE.SphereGeometry(0.012, 8, 6),
-    new THREE.MeshStandardMaterial({ color: 0x2a161c, roughness: 0.5 })
-  );
-  bean.scale.set(1.1, 0.45, 0.7);
-  bean.position.set(0.02, -0.012, 0.02 * Math.sign(z || 1));
-  paw.add(bean);
-  knee.add(lower, paw);
-  hip.add(upper, knee);
-  body.add(hip);
-  legs.push({ hip, knee, paw, front, left: z > 0 });
-}
-makeLeg(0.4, 0.09, true);
-makeLeg(0.26, -0.09, true);
-makeLeg(-0.34, 0.1, false);
-makeLeg(-0.18, -0.1, false);
-
-const tail = new THREE.Group();
-tail.position.set(-0.56, 0.66, 0);
-body.add(tail);
-const tailBaseZ = [0.72, -0.26, -0.18, -0.08, -0.03, 0.0, -0.04, -0.1, -0.18, -0.12];
-let tailParent = tail;
-for (let i = 0; i < 10; i++) {
-  const seg = new THREE.Group();
-  const len = 0.1;
-  const radius = 0.042 - i * 0.003;
-  const mesh = furMesh(new THREE.CapsuleGeometry(radius, len * 0.85, 3, 8), furMat, 1.04);
-  mesh.position.y = len * 0.45;
-  const next = new THREE.Group();
-  next.position.y = len;
-  seg.add(mesh, next);
-  seg.userData.baseZ = tailBaseZ[i];
-  tailParent.add(seg);
-  tailSegs.push(seg);
-  tailParent = next;
-}
-
-const tuftGeo = new THREE.ConeGeometry(0.014, 0.055, 4);
-const tufts = new THREE.InstancedMesh(tuftGeo, furMat, 90);
-const dummy = new THREE.Object3D();
-for (let i = 0; i < 90; i++) {
-  const u = i / 90;
-  const along = -0.5 + u * 1.25;
-  const arch = Math.sin(u * Math.PI) * 0.06;
-  dummy.position.set(along, 0.74 + arch + (i % 5) * 0.004, ((i * 17) % 7) * 0.012 - 0.036);
-  dummy.rotation.set(((i % 5) - 2) * 0.18, i, -0.6 + u * 0.3);
-  dummy.scale.setScalar(0.55 + (i % 4) * 0.18);
-  dummy.updateMatrix();
-  tufts.setMatrixAt(i, dummy.matrix);
-}
-tufts.castShadow = false;
-body.add(tufts);
-
-cat.traverse((obj) => {
-  if (!obj.isMesh || (obj.material && obj.material.transparent)) return;
-  obj.castShadow = true;
-  obj.receiveShadow = true;
-});
-tufts.castShadow = false;
-tufts.receiveShadow = false;
-
-const contact = new THREE.Mesh(
-  new THREE.CircleGeometry(0.62, 28),
-  new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
-);
-contact.rotation.x = -Math.PI / 2;
-contact.position.set(0.02, 0.012, 0);
-contact.scale.set(1.25, 1, 0.42);
-scene.add(contact);
-
-const wallMat = new THREE.MeshStandardMaterial({ color: 0x241f1b, roughness: 0.92 });
-const wall = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.45, 0.42), wallMat);
-wall.position.y = -0.725;
-wall.receiveShadow = true;
-wall.castShadow = true;
-scene.add(wall);
-
-const cap = new THREE.Mesh(
-  new THREE.BoxGeometry(7.28, 0.07, 0.5),
-  new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 0.8 })
-);
-cap.position.y = -0.02;
-cap.receiveShadow = true;
-cap.castShadow = true;
-scene.add(cap);
-
-const brickGeo = new THREE.BoxGeometry(0.29, 0.07, 0.035);
-const brickMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88 });
-const cols = 23;
-const rows = 13;
-const bricks = new THREE.InstancedMesh(brickGeo, brickMat, cols * rows);
-const brickColor = new THREE.Color();
-let brickIndex = 0;
-for (let r = 0; r < rows; r++) {
-  for (let c = 0; c < cols; c++) {
-    dummy.position.set(-3.25 + c * 0.305 + (r % 2) * 0.15, -0.1 - r * 0.092, 0.222);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    bricks.setMatrixAt(brickIndex, dummy.matrix);
-    brickColor.setHSL(0.07, 0.14, 0.15 + ((r * 3 + c) % 5) * 0.015);
-    bricks.setColorAt(brickIndex, brickColor);
-    brickIndex++;
-  }
-}
-bricks.receiveShadow = true;
-scene.add(bricks);
-
-for (const x of [-3.45, 3.45]) {
-  const post = new THREE.Mesh(
-    new THREE.BoxGeometry(0.16, 1.62, 0.16),
-    new THREE.MeshStandardMaterial({ color: 0x2c261f, roughness: 0.84 })
-  );
-  post.position.set(x, -0.7, 0.28);
-  post.castShadow = true;
-  post.receiveShadow = true;
-  scene.add(post);
-}
-
-const street = new THREE.Mesh(
-  new THREE.PlaneGeometry(18, 10),
-  new THREE.MeshStandardMaterial({ color: 0x0c0e12, roughness: 1 })
-);
-street.rotation.x = -Math.PI / 2;
-street.position.set(0, -1.45, 1.6);
-street.receiveShadow = true;
-scene.add(street);
-
-function createRoofGeometry(width, depth, height) {
-  const hw = width / 2;
-  const hd = depth / 2;
-  const positions = [
-    -hw, 0, -hd, hw, 0, -hd, hw, height, 0,
-    -hw, 0, -hd, hw, height, 0, -hw, height, 0,
-    -hw, 0, hd, hw, height, 0, hw, 0, hd,
-    -hw, 0, hd, -hw, height, 0, hw, height, 0,
-    hw, 0, -hd, hw, 0, hd, hw, height, 0,
-    -hw, 0, hd, -hw, 0, -hd, -hw, height, 0,
-    -hw, 0, -hd, -hw, 0, hd, hw, 0, hd,
-    -hw, 0, -hd, hw, 0, hd, hw, 0, -hd,
-  ];
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  geo.computeVertexNormals();
-  return geo;
-}
-
-function makeHouse(x, z, w, d, h, roofH, color) {
-  const group = new THREE.Group();
-  const walls = new THREE.Mesh(
-    new THREE.BoxGeometry(w, h, d),
-    new THREE.MeshStandardMaterial({ color, roughness: 0.9 })
-  );
-  walls.position.y = h / 2;
-  walls.castShadow = true;
-  walls.receiveShadow = true;
-  const roof = new THREE.Mesh(
-    createRoofGeometry(w + 0.2, d + 0.18, roofH),
-    new THREE.MeshStandardMaterial({ color: 0x1a2734, roughness: 0.7, side: THREE.DoubleSide })
-  );
-  roof.position.y = h;
-  roof.castShadow = true;
-  const winMat = new THREE.MeshStandardMaterial({
-    color: 0xffc48a,
-    emissive: 0xff8e3a,
-    emissiveIntensity: 0.85,
-    roughness: 0.32,
-  });
-  const win = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.26, 0.04), winMat);
-  win.position.set(-w * 0.18, h * 0.58, d / 2 + 0.02);
-  const win2 = win.clone();
-  win2.position.x = w * 0.2;
-  const chimney = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.36, 0.14),
-    new THREE.MeshStandardMaterial({ color: 0x2a231e, roughness: 0.86 })
-  );
-  chimney.position.set(w * 0.22, h + roofH * 0.42, -0.04);
-  chimney.castShadow = true;
-  group.add(walls, roof, win, win2, chimney);
-  group.position.set(x, -0.62, z);
-  const lamp = new THREE.PointLight(0xffa05a, 0.35, 2.8, 2);
-  lamp.position.set(x, h * 0.5 - 0.62, z + d / 2 + 0.2);
-  scene.add(lamp);
-  return group;
-}
-
-scene.add(makeHouse(-2.55, -1.55, 1.35, 1.05, 1.05, 0.48, 0x2a3038));
-scene.add(makeHouse(-1.15, -2.35, 1.15, 0.95, 0.85, 0.4, 0x34302a));
-scene.add(makeHouse(1.45, -1.7, 1.4, 1.1, 1.2, 0.55, 0x2e3338));
-scene.add(makeHouse(2.7, -2.7, 1.25, 1.0, 0.95, 0.5, 0x3a332c));
-
-function makeSky() {
-  const geo = new THREE.SphereGeometry(36, 28, 16);
-  const pos = geo.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / 36;
-    c.setHSL(0.62, 0.42, THREE.MathUtils.lerp(0.012, 0.07, Math.max(0, y)));
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  return new THREE.Mesh(
-    geo,
-    new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false })
-  );
-}
-
-function makeStars() {
-  const positions = [];
-  for (let i = 0; i < 160; i++) {
-    const theta = (i * 2.399) % (Math.PI * 2);
-    const phi = ((i * 0.37) % 1) * 0.7;
-    const r = 28;
-    positions.push(
-      Math.cos(theta) * Math.sin(phi) * r,
-      3.5 + Math.cos(phi) * 10,
-      -6 + Math.sin(theta) * Math.sin(phi) * r
-    );
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  return new THREE.Points(
-    geo,
-    new THREE.PointsMaterial({ color: 0xfff4d2, size: 1.35, sizeAttenuation: false, fog: false })
-  );
-}
+controls.minDistance = 2.2;
+controls.maxDistance = 12;
 
 function resize() {
-  const rect = canvas.getBoundingClientRect();
-  let width = rect.width;
-  let height = rect.height;
-  if (width < 2 || height < 2) {
-    const side = Math.min(window.innerWidth, window.innerHeight) || 800;
-    width = side;
-    height = side;
-  }
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
+  const s = Math.min(innerWidth, innerHeight);
+  renderer.setSize(s, s, false);
+  canvas.style.cssText = `position:absolute;left:${(innerWidth - s) / 2}px;top:${(innerHeight - s) / 2}px;width:${s}px;height:${s}px`;
+  camera.aspect = 1;
   camera.updateProjectionMatrix();
 }
+addEventListener('resize', resize);
 resize();
-window.addEventListener("resize", resize);
-if (typeof ResizeObserver !== "undefined") {
-  new ResizeObserver(resize).observe(canvas);
+
+scene.add(new THREE.HemisphereLight(0x243056, 0x09090c, 0.5));
+const key = new THREE.DirectionalLight(0xc5d4ff, 1.85);
+key.position.set(-3.5, 6.5, 2.5);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -3 });
+key.shadow.camera.updateProjectionMatrix();
+key.shadow.bias = -0.0004;
+scene.add(key, key.target);
+const rim = new THREE.DirectionalLight(0xffe6b0, 3.6);
+rim.position.set(2, 3.5, -5);
+scene.add(rim);
+
+const moon = new THREE.Mesh(new THREE.SphereGeometry(0.72, 28, 20), new THREE.MeshBasicMaterial({ color: 0xfff6dc }));
+moon.position.set(-2.8, 4.15, -8);
+scene.add(moon);
+const glow = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.9, 40), new THREE.MeshBasicMaterial({
+  color: 0xffefc2, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false,
+}));
+glow.position.copy(moon.position);
+scene.add(glow);
+const starPos = new Float32Array(90 * 3);
+for (let i = 0; i < 90; i++) starPos.set([(Math.random() - 0.5) * 16, 2.2 + Math.random() * 5, -4 - Math.random() * 8], i * 3);
+const sg = new THREE.BufferGeometry();
+sg.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xe8eeff, size: 0.03 })));
+
+const stone = new THREE.MeshStandardMaterial({ color: 0x59647a, roughness: 0.9 });
+const roofM = new THREE.MeshStandardMaterial({ color: 0x241820, roughness: 0.82 });
+const wallM = new THREE.MeshStandardMaterial({ color: 0x34384a, roughness: 0.95 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x0c1016, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const wall = new THREE.Mesh(new THREE.BoxGeometry(14, 1.28, 0.46), stone);
+wall.position.y = 0.64;
+wall.castShadow = wall.receiveShadow = true;
+scene.add(wall);
+
+function house(x, z, w, d, h) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallM);
+  b.position.set(x, h / 2, z);
+  b.castShadow = b.receiveShadow = true;
+  const r = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.62, h * 0.5, 4), roofM);
+  r.position.set(x, h + h * 0.2, z);
+  r.rotation.y = Math.PI / 4;
+  r.castShadow = true;
+  scene.add(b, r);
 }
+house(-3.6, -3.2, 2.2, 1.8, 1.35);
+house(-0.8, -4.1, 2.8, 2.1, 1.85);
+house(2.2, -3.3, 2.3, 1.9, 1.25);
+house(4.4, -4.4, 2.6, 2.0, 2.05);
 
-const clock = new THREE.Clock();
+const fur = new THREE.MeshPhysicalMaterial({
+  color: 0x0d0d12, roughness: 0.58, metalness: 0.14, sheen: 1, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xa9bce0),
+});
+const rimMat = new THREE.MeshBasicMaterial({ color: 0xd5e2ff, side: THREE.BackSide });
+const cat = new THREE.Group();
+scene.add(cat);
 
-function animate() {
-  const t = clock.getElapsedTime();
-  const gait = t * 6.1;
+function mesh(geo, mat, x, y, z, sx = 1, sy = sx, sz = sx) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  m.scale.set(sx, sy, sz);
+  m.castShadow = m.receiveShadow = true;
+  cat.add(m);
+  return m;
+}
+function shell(m, s = 1.08) {
+  const r = new THREE.Mesh(m.geometry, rimMat);
+  r.position.copy(m.position);
+  r.rotation.copy(m.rotation);
+  r.scale.copy(m.scale).multiplyScalar(s);
+  cat.add(r);
+}
+const body = mesh(new THREE.SphereGeometry(0.36, 26, 18), fur, 0, 1.86, 0, 1.35, 0.78, 0.7);
+const chest = mesh(new THREE.SphereGeometry(0.22, 16, 12), fur, 0.36, 1.74, 0.02, 1.05, 0.88, 0.8);
+const hip = mesh(new THREE.SphereGeometry(0.26, 16, 12), fur, -0.38, 1.84, 0, 1, 0.92, 0.78);
+const head = mesh(new THREE.SphereGeometry(0.26, 22, 16), fur, 0.78, 2.1, 0.02, 1.05, 0.92, 0.95);
+mesh(new THREE.SphereGeometry(0.1, 10, 8), fur, 0.55, 1.96, 0, 0.7, 0.6, 0.6);
+[body, chest, hip, head].forEach((m) => shell(m));
+mesh(new THREE.SphereGeometry(0.09, 10, 8), fur, 0.98, 2.0, 0.03, 1.1, 0.68, 0.8);
+mesh(new THREE.SphereGeometry(0.028, 8, 6), new THREE.MeshStandardMaterial({ color: 0x3a2428 }), 1.08, 2.02, 0.04);
 
-  body.position.y = Math.abs(Math.sin(gait)) * 0.022;
-  body.rotation.z = Math.sin(gait) * 0.018;
-  chest.scale.y = 0.92 + Math.sin(t * 1.7) * 0.015;
+const earG = new THREE.ConeGeometry(0.09, 0.24, 5);
+const e1 = mesh(earG, fur, 0.68, 2.32, 0.1);
+const e2 = mesh(earG, fur, 0.68, 2.32, -0.08);
+e1.rotation.set(-0.15, 0, -0.22);
+e2.rotation.set(0.15, 0, -0.22);
+shell(e1, 1.12);
+shell(e2, 1.12);
+const inner = new THREE.MeshStandardMaterial({ color: 0x4a2836, roughness: 0.5 });
+mesh(new THREE.ConeGeometry(0.04, 0.11, 4), inner, 0.7, 2.3, 0.1).rotation.copy(e1.rotation);
+mesh(new THREE.ConeGeometry(0.04, 0.11, 4), inner, 0.7, 2.3, -0.08).rotation.copy(e2.rotation);
 
-  head.rotation.z = Math.sin(gait + 0.6) * 0.035;
-  head.rotation.x = Math.sin(t * 0.7) * 0.03;
-  head.position.y = 0.9 + Math.sin(gait * 2) * 0.008;
+const eyeM = new THREE.MeshStandardMaterial({ color: 0xffc14d, emissive: 0xffb000, emissiveIntensity: 2.1, roughness: 0.18 });
+const pupil = new THREE.MeshStandardMaterial({ color: 0x140e00 });
+mesh(new THREE.SphereGeometry(0.042, 12, 8), eyeM, 0.94, 2.14, 0.12);
+mesh(new THREE.SphereGeometry(0.036, 12, 8), eyeM, 0.92, 2.14, -0.08);
+mesh(new THREE.SphereGeometry(0.015, 8, 6), pupil, 0.975, 2.14, 0.13);
+mesh(new THREE.SphereGeometry(0.012, 8, 6), pupil, 0.95, 2.14, -0.08);
+mesh(new THREE.SphereGeometry(0.008, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff8e8 }), 0.982, 2.155, 0.138);
 
-  const blinkWave = Math.sin(t * 0.52);
-  const blink = blinkWave > 0.965 ? (blinkWave - 0.965) / 0.035 : 0;
-  for (const eye of eyes) eye.scale.y = 0.78 * (1 - blink * 0.92);
+for (let i = 0; i < 6; i++) {
+  const tuft = mesh(new THREE.ConeGeometry(0.03, 0.1, 4), fur, -0.2 + i * 0.1, 2.12, 0, 1, 1, 0.45);
+  tuft.rotation.z = 0.45;
+}
+const tail = new THREE.Group();
+tail.position.set(-0.62, 1.9, 0);
+cat.add(tail);
+[[0, 0], [-0.05, 0.12], [-0.08, 0.26], [-0.05, 0.4], [0.0, 0.54], [0.06, 0.66]].forEach(([x, y], i) => {
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.08 - i * 0.008, 10, 8), fur);
+  s.position.set(x, y, 0);
+  s.castShadow = true;
+  tail.add(s);
+  const o = new THREE.Mesh(s.geometry, rimMat);
+  o.position.copy(s.position);
+  o.scale.setScalar(1.12);
+  tail.add(o);
+});
 
-  earL.rotation.z = -0.18 + Math.sin(t * 1.6) * 0.035;
-  earR.rotation.z = 0.18 + Math.sin(t * 1.6 + 0.4) * 0.035;
+const up = new THREE.Vector3(0, 1, 0);
+const wMat = new THREE.MeshStandardMaterial({ color: 0xe6e6f0, roughness: 0.3 });
+function whisker(x, y, z, dx, dy, dz) {
+  const len = Math.hypot(dx, dy, dz);
+  const w = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0012, len, 4), wMat);
+  w.position.set(x + dx / 2, y + dy / 2, z + dz / 2);
+  w.quaternion.setFromUnitVectors(up, new THREE.Vector3(dx, dy, dz).normalize());
+  cat.add(w);
+}
+[[0.06, 0.12], [0.0, 0.08], [-0.045, 0.04]].forEach(([dy, dz], i) => {
+  whisker(1.05, 2.04 - i * 0.028, 0.04, 0.28, dy, dz);
+  whisker(1.03, 2.04 - i * 0.028, -0.01, 0.26, dy, -dz);
+});
 
-  for (const leg of legs) {
-    const phase = (leg.front ? 0 : Math.PI) + (leg.left ? 0 : Math.PI);
-    const swing = Math.sin(gait + phase);
-    const lift = Math.max(0, Math.cos(gait + phase));
-    leg.hip.rotation.z = swing * (leg.front ? 0.42 : 0.38);
-    const bend = 0.28 + lift * 0.85;
-    leg.knee.rotation.z = leg.front ? -bend : bend * 0.85;
-    leg.paw.rotation.z = -leg.hip.rotation.z - leg.knee.rotation.z;
-  }
+const legs = [];
+function addLeg(x, z, phase) {
+  const pivot = new THREE.Group();
+  pivot.position.set(x, 1.7, z);
+  const limb = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.24, 3, 6), fur);
+  limb.position.y = -0.18;
+  limb.castShadow = true;
+  const paw = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), fur);
+  paw.scale.set(1.15, 0.42, 0.78);
+  paw.position.set(0.02, -0.37, 0);
+  paw.castShadow = true;
+  pivot.add(limb, paw);
+  cat.add(pivot);
+  legs.push({ pivot, phase });
+}
+addLeg(0.32, 0.1, 0);
+addLeg(0.32, -0.1, Math.PI);
+addLeg(-0.3, 0.11, Math.PI);
+addLeg(-0.3, -0.11, 0);
 
-  tailSegs.forEach((seg, i) => {
-    seg.rotation.z = seg.userData.baseZ + Math.sin(t * 2.1 - i * 0.45) * 0.035 * (0.3 + i / 10);
-    seg.rotation.x = Math.sin(t * 1.4 - i * 0.35) * 0.025;
+const blob = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({
+  color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false,
+}));
+blob.rotation.x = -Math.PI / 2;
+blob.position.y = 1.292;
+blob.scale.y = 0.4;
+scene.add(blob);
+
+let prevX = 0;
+cat.rotation.y = -0.4;
+function tick(now) {
+  requestAnimationFrame(tick);
+  const t = now * 0.001;
+  const x = Math.sin(t * 0.42) * 1.35;
+  const dir = Math.cos(t * 0.42) >= 0 ? 1 : -1;
+  const amp = 0.18 + Math.abs(Math.cos(t * 0.42)) * 0.48;
+  cat.position.set(x, Math.abs(Math.sin(t * 7.5)) * 0.016, 0);
+  cat.rotation.y = dir > 0 ? -0.4 : Math.PI + 0.4;
+  legs.forEach(({ pivot, phase }) => {
+    const s = Math.sin(t * 7.5 + phase);
+    pivot.rotation.z = s * amp;
+    pivot.position.y = 1.7 + Math.max(0, s) * 0.04;
   });
-
-  whiskerPivots.forEach((pivot, i) => {
-    pivot.rotation.z = pivot.userData.baseZ + Math.sin(t * 2.8 + i) * 0.025;
-    pivot.rotation.y = pivot.userData.baseY + Math.sin(t * 1.9 + i * 0.7) * 0.03;
-  });
-
-  contact.scale.set(1.22 + Math.sin(gait) * 0.04, 1, 0.4);
-  contact.position.x = Math.sin(gait) * 0.03;
-  halo.lookAt(camera.position);
-
+  tail.rotation.set(0, Math.sin(t * 2.2) * 0.3, Math.sin(t * 3) * 0.05);
+  blob.position.x = x;
+  glow.lookAt(camera.position);
+  controls.target.x += x - prevX;
+  camera.position.x += x - prevX;
+  prevX = x;
   controls.update();
   renderer.render(scene, camera);
-  requestAnimationFrame(animate);
 }
-animate();
+requestAnimationFrame(tick);

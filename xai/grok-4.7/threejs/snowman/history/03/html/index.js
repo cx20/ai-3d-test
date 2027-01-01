@@ -3,255 +3,147 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const canvas = document.querySelector('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-renderer.setClearColor(0x071018, 1);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, 0.08, 80);
-camera.position.set(0, 2.15, 6.4);
+scene.background = new THREE.Color(0x6e8aa6);
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
+camera.position.set(0.12, 2.02, 5.15);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 2.0, 0);
+controls.target.set(0, 1.72, 0);
 controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-controls.minDistance = 3.6;
+controls.minDistance = 2.4;
 controls.maxDistance = 12;
-controls.maxPolarAngle = Math.PI * 0.96;
-controls.update();
 
-scene.add(new THREE.HemisphereLight(0xd7e7ff, 0x6a4a32, 1.15));
-const key = new THREE.DirectionalLight(0xfff4e8, 2.5);
-key.position.set(3.2, 6.4, 4.6);
+scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+const key = new THREE.DirectionalLight(0xfff6ea, 1.45);
+key.position.set(2.2, 4.5, 5);
 scene.add(key);
-const fill = new THREE.DirectionalLight(0x9ecbff, 0.85);
-fill.position.set(-4.2, 3.2, 2.4);
+const fill = new THREE.DirectionalLight(0xb7d0ff, 0.4);
+fill.position.set(-4, 2.2, -2);
 scene.add(fill);
-const rim = new THREE.DirectionalLight(0xffffff, 1.15);
-rim.position.set(-0.6, 4.2, -4.2);
-scene.add(rim);
-const inside = new THREE.PointLight(0xfff6ea, 1.35, 7, 2);
-inside.position.set(0.2, 2.15, 0.55);
-scene.add(inside);
 
-const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a32, roughness: 0.72, metalness: 0.04 });
-const woodDark = new THREE.MeshStandardMaterial({ color: 0x6b4124, roughness: 0.8, metalness: 0.03 });
-const snowMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.92 });
-const coal = new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.45 });
-const carrot = new THREE.MeshStandardMaterial({ color: 0xff7a18, roughness: 0.55 });
-const branchMat = new THREE.MeshStandardMaterial({ color: 0x5a3b22, roughness: 0.86 });
-const bucketMat = new THREE.MeshStandardMaterial({ color: 0xd3122a, roughness: 0.42, metalness: 0.08, side: THREE.DoubleSide });
-const bucketDark = new THREE.MeshStandardMaterial({ color: 0x9e0e20, roughness: 0.5, metalness: 0.06 });
-const glassMat = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff,
-  roughness: 0.04,
-  transmission: 0.94,
-  thickness: 0.28,
-  ior: 1.16,
-  clearcoat: 1,
-  clearcoatRoughness: 0.05,
-  attenuationColor: new THREE.Color(0xd7ecff),
-  attenuationDistance: 2.5
+const wood = new THREE.MeshStandardMaterial({ color: 0x8d5a30, roughness: 0.74 });
+const woodDark = new THREE.MeshStandardMaterial({ color: 0x68401f, roughness: 0.82 });
+const snowMat = new THREE.MeshStandardMaterial({ color: 0xfffefe, roughness: 0.9 });
+const coal = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.35 });
+const carrot = new THREE.MeshStandardMaterial({ color: 0xff7414, roughness: 0.5 });
+const branchMat = new THREE.MeshStandardMaterial({ color: 0x5c3d24, roughness: 0.9 });
+const red = new THREE.MeshStandardMaterial({ color: 0xd01818, roughness: 0.42 });
+const glassMat = new THREE.MeshStandardMaterial({
+  color: 0xd4ecff, transparent: true, opacity: 0.2, roughness: 0.04,
+  metalness: 0.02, side: THREE.DoubleSide, depthWrite: false,
 });
 
-const globeY = 1.98;
-const globeR = 1.55;
+function mesh(geo, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  parent.add(m);
+  return m;
+}
 
-const foot = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.82, 0.28, 48), woodDark);
-foot.position.y = 0.14;
-scene.add(foot);
-const footTop = new THREE.Mesh(new THREE.CylinderGeometry(1.64, 1.64, 0.06, 48), wood);
-footTop.position.y = 0.3;
-scene.add(footTop);
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.24, 0.22, 40), wood);
-neck.position.y = 0.42;
-scene.add(neck);
-const lip = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.32, 0.16, 48), woodDark);
-lip.position.y = 0.58;
-scene.add(lip);
-const groove = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.022, 8, 40), woodDark);
+// 木の台座
+mesh(new THREE.CylinderGeometry(1.62, 1.78, 0.24, 40), woodDark, 0, 0.12, 0);
+mesh(new THREE.CylinderGeometry(1.16, 1.26, 0.32, 32), wood, 0, 0.4, 0);
+mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.14, 40), woodDark, 0, 0.63, 0);
+const groove = mesh(new THREE.TorusGeometry(1.2, 0.022, 6, 28), woodDark, 0, 0.4, 0);
 groove.rotation.x = Math.PI / 2;
-groove.position.y = 0.4;
-scene.add(groove);
 
-const glass = new THREE.Mesh(new THREE.SphereGeometry(globeR, 64, 48), glassMat);
-glass.position.y = globeY;
-scene.add(glass);
+// ガラス球と中の雪
+const glass = mesh(new THREE.SphereGeometry(1.55, 48, 36), glassMat, 0, 1.9, 0);
+glass.renderOrder = 2;
+mesh(new THREE.CylinderGeometry(0.98, 1.05, 0.22, 32), snowMat, 0, 1.0, 0);
+const mound = mesh(new THREE.SphereGeometry(1.0, 28, 18), snowMat, 0, 1.05, 0);
+mound.scale.y = 0.32;
 
-const mound = new THREE.Mesh(new THREE.SphereGeometry(1.36, 40, 24, 0, Math.PI * 2, 0, 1.15), snowMat);
-mound.scale.y = 0.4;
-mound.position.y = 0.8;
-scene.add(mound);
-const floorDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.16, 1.22, 0.1, 40), snowMat);
-floorDisc.position.y = 0.74;
-scene.add(floorDisc);
-[[-0.55, 0.08], [0.48, -0.22], [0.1, 0.55]].forEach(([x, z], i) => {
-  const bump = new THREE.Mesh(new THREE.SphereGeometry(0.1 - i * 0.012, 10, 8), snowMat);
-  bump.position.set(x, 0.82, z);
-  bump.scale.y = 0.55;
-  scene.add(bump);
-});
-
-const man = new THREE.Group();
-scene.add(man);
-
-const bottom = new THREE.Mesh(new THREE.SphereGeometry(0.48, 32, 24), snowMat);
-bottom.position.y = 1.16;
-bottom.scale.y = 0.92;
-man.add(bottom);
-
-const mid = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), snowMat);
-mid.position.y = 1.82;
-mid.scale.y = 0.94;
-man.add(mid);
-
-const head = new THREE.Group();
-head.position.y = 2.32;
-man.add(head);
-head.add(new THREE.Mesh(new THREE.SphereGeometry(0.29, 32, 24), snowMat));
-
-const eyeGeo = new THREE.SphereGeometry(0.045, 12, 10);
-const leftEye = new THREE.Mesh(eyeGeo, coal);
-leftEye.position.set(-0.1, 0.055, 0.25);
-head.add(leftEye);
-const rightEye = leftEye.clone();
-rightEye.position.x = 0.1;
-head.add(rightEye);
-
-const nose = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.32, 10), carrot);
+// 雪だるま（正面は +Z）
+mesh(new THREE.SphereGeometry(0.42, 28, 22), snowMat, 0, 1.32, 0);
+mesh(new THREE.SphereGeometry(0.29, 28, 22), snowMat, 0, 1.88, 0);
+mesh(new THREE.SphereGeometry(0.045, 12, 10), coal, -0.1, 1.96, 0.25);
+mesh(new THREE.SphereGeometry(0.045, 12, 10), coal, 0.1, 1.96, 0.25);
+const nose = mesh(new THREE.ConeGeometry(0.05, 0.3, 10), carrot, 0, 1.86, 0.4);
 nose.rotation.x = Math.PI / 2;
-nose.position.set(0, -0.015, 0.4);
-head.add(nose);
+mesh(new THREE.SphereGeometry(0.038, 10, 8), coal, 0, 1.4, 0.39);
+mesh(new THREE.SphereGeometry(0.038, 10, 8), coal, 0, 1.22, 0.4);
 
-for (let i = 0; i < 5; i++) {
-  const a = -0.55 + i * 0.275;
-  const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), coal);
-  mouth.position.set(Math.sin(a) * 0.15, -0.105, 0.248);
-  head.add(mouth);
+function arm(s) {
+  const g = new THREE.Group();
+  g.position.set(s * 0.32, 1.38, 0.04);
+  g.rotation.z = -s * 0.85;
+  g.rotation.y = s * 0.3;
+  mesh(new THREE.CylinderGeometry(0.012, 0.028, 0.62, 5), branchMat, 0, 0.28, 0, g);
+  const twig = mesh(new THREE.CylinderGeometry(0.008, 0.014, 0.22, 5), branchMat, 0, 0.4, 0, g);
+  twig.rotation.z = 0.85;
+  scene.add(g);
 }
+arm(1);
+arm(-1);
 
-for (let i = 0; i < 3; i++) {
-  const button = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), coal);
-  button.position.set(0, 1.64 - i * 0.16, 0.34 - i * 0.015);
-  man.add(button);
+// 赤いバケツ
+const hat = new THREE.Group();
+mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.05, 24), red, 0, 0, 0, hat);
+mesh(new THREE.CylinderGeometry(0.25, 0.3, 0.3, 24), red, 0, 0.16, 0, hat);
+const handle = mesh(new THREE.TorusGeometry(0.09, 0.016, 8, 16), red, 0.3, 0.16, 0, hat);
+handle.rotation.y = Math.PI / 2;
+hat.position.set(0, 2.12, 0);
+hat.rotation.set(0.06, 0.2, -0.1);
+scene.add(hat);
+
+// 舞う雪
+const COUNT = 320;
+const pos = new Float32Array(COUNT * 3);
+const vel = new Float32Array(COUNT);
+const CY = 1.9;
+const GR = 1.36;
+
+function place(i, top) {
+  const y = top ? CY + GR * 0.72 + Math.random() * 0.28 : CY + (Math.random() * 2 - 1) * GR * 0.92;
+  const lim = Math.sqrt(Math.max(0, GR * GR - (y - CY) ** 2));
+  const a = Math.random() * Math.PI * 2;
+  const rad = Math.sqrt(Math.random()) * lim * 0.94;
+  pos[i * 3] = Math.cos(a) * rad;
+  pos[i * 3 + 1] = y;
+  pos[i * 3 + 2] = Math.sin(a) * rad;
+  vel[i] = 0.28 + Math.random() * 0.75;
 }
+for (let i = 0; i < COUNT; i++) place(i, false);
 
-function addArm(side) {
-  const arm = new THREE.Group();
-  arm.position.set(side * 0.32, 1.88, 0.02);
-  arm.rotation.z = side * -0.95;
-  arm.rotation.y = side * 0.25;
-  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.036, 0.6, 6), branchMat);
-  stick.position.y = 0.26;
-  arm.add(stick);
-  const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.26, 5), branchMat);
-  fork.position.set(side * 0.08, 0.4, 0.02);
-  fork.rotation.z = side * 0.9;
-  arm.add(fork);
-  const fork2 = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.016, 0.18, 5), branchMat);
-  fork2.position.set(side * -0.02, 0.48, 0.04);
-  fork2.rotation.z = side * -0.55;
-  fork2.rotation.x = -0.4;
-  arm.add(fork2);
-  man.add(arm);
-}
-addArm(1);
-addArm(-1);
-
-const bucket = new THREE.Group();
-bucket.position.y = 0.42;
-head.add(bucket);
-bucket.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.32, 0.36, 24, 1, true), bucketMat));
-const lid = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24), bucketMat);
-lid.rotation.x = -Math.PI / 2;
-lid.position.y = 0.18;
-bucket.add(lid);
-const rimBand = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.016, 8, 28), bucketDark);
-rimBand.rotation.x = Math.PI / 2;
-rimBand.position.y = -0.18;
-bucket.add(rimBand);
-const band = new THREE.Mesh(new THREE.CylinderGeometry(0.228, 0.246, 0.04, 24), bucketDark);
-band.position.y = 0.06;
-bucket.add(band);
-const clump = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), snowMat);
-clump.position.set(0.06, 0.2, 0.05);
-clump.scale.y = 0.5;
-bucket.add(clump);
-
-const flakeCount = 240;
-const flakes = new THREE.InstancedMesh(
-  new THREE.SphereGeometry(1, 6, 5),
-  new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65 }),
-  flakeCount
-);
-flakes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const flakeGeo = new THREE.BufferGeometry();
+flakeGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const flakes = new THREE.Points(flakeGeo, new THREE.PointsMaterial({
+  color: 0xffffff, size: 0.045, sizeAttenuation: true,
+}));
+flakes.frustumCulled = false;
 scene.add(flakes);
 
-const dummy = new THREE.Object3D();
-const flakesData = [];
-const innerR = globeR - 0.14;
-const floorY = 0.86;
-
-function resetFlake(data, fromTop) {
-  const ang = Math.random() * Math.PI * 2;
-  const rad = Math.sqrt(Math.random()) * innerR * 0.9;
-  const rise = Math.sqrt(Math.max(0, innerR * innerR - rad * rad));
-  const yMax = globeY + rise - 0.06;
-  data.x = Math.cos(ang) * rad;
-  data.z = Math.sin(ang) * rad;
-  data.y = fromTop ? yMax - Math.random() * 0.12 : floorY + Math.random() * Math.max(0.2, yMax - floorY);
-  data.speed = 0.16 + Math.random() * 0.4;
-  data.drift = 0.15 + Math.random() * 0.5;
-  data.phase = Math.random() * Math.PI * 2;
-  data.scale = 0.016 + Math.random() * 0.03;
-}
-
-for (let i = 0; i < flakeCount; i++) {
-  const data = {};
-  resetFlake(data, false);
-  flakesData.push(data);
-}
-
-const clock = new THREE.Clock();
-
-function layout() {
-  const size = Math.min(window.innerWidth, window.innerHeight);
-  renderer.setSize(size, size, false);
+function resize() {
+  const s = Math.min(window.innerWidth, window.innerHeight);
+  renderer.setSize(s, s);
   camera.aspect = 1;
   camera.updateProjectionMatrix();
-  canvas.style.position = 'absolute';
-  canvas.style.left = `${(window.innerWidth - size) / 2}px`;
-  canvas.style.top = `${(window.innerHeight - size) / 2}px`;
-  canvas.style.width = `${size}px`;
-  canvas.style.height = `${size}px`;
 }
+document.body.style.cssText = 'margin:0;background:#1c2833;display:grid;place-items:center;min-height:100vh';
+resize();
+window.addEventListener('resize', resize);
 
-document.body.style.margin = '0';
-document.body.style.background = '#071018';
-document.body.style.overflow = 'hidden';
-layout();
-window.addEventListener('resize', layout);
-
-function animate() {
+const clock = new THREE.Clock();
+function tick() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
-  for (let i = 0; i < flakeCount; i++) {
-    const data = flakesData[i];
-    data.y -= data.speed * dt;
-    data.x += Math.sin(t * data.drift + data.phase) * 0.12 * dt;
-    data.z += Math.cos(t * data.drift * 0.8 + data.phase) * 0.12 * dt;
-    const dy = data.y - globeY;
-    if (data.y < floorY || data.x * data.x + dy * dy + data.z * data.z > innerR * innerR) resetFlake(data, true);
-    dummy.position.set(data.x, data.y, data.z);
-    dummy.scale.setScalar(data.scale);
-    dummy.updateMatrix();
-    flakes.setMatrixAt(i, dummy.matrix);
+  for (let i = 0; i < COUNT; i++) {
+    const y = pos[i * 3 + 1] - vel[i] * dt;
+    const x = pos[i * 3] + Math.sin(t * 0.7 + i) * dt * 0.06;
+    const z = pos[i * 3 + 2] + Math.cos(t * 0.55 + i * 0.7) * dt * 0.04;
+    const dy = y - CY;
+    if (y < 0.95 || x * x + dy * dy + z * z > GR * GR) place(i, true);
+    else { pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
   }
-  flakes.instanceMatrix.needsUpdate = true;
+  flakeGeo.attributes.position.needsUpdate = true;
   controls.update();
   renderer.render(scene, camera);
-  requestAnimationFrame(animate);
+  requestAnimationFrame(tick);
 }
-animate();
+tick();

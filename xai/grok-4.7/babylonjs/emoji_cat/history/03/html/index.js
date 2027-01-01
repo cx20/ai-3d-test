@@ -1,132 +1,122 @@
 const createScene = function () {
     const scene = new BABYLON.Scene(engine);
-    scene.clearColor = new BABYLON.Color4(0.94, 0.95, 0.97, 1);
-    scene.ambientColor = new BABYLON.Color3(0.28, 0.26, 0.22);
+    scene.clearColor = new BABYLON.Color4(0.86, 0.9, 0.94, 1);
 
     const camera = new BABYLON.ArcRotateCamera(
-        "camera",
-        -Math.PI / 2,
-        1.42,
-        14.2,
-        new BABYLON.Vector3(0, 0.85, 0),
-        scene
+        "camera", -Math.PI / 2, 1.42, 11.5,
+        new BABYLON.Vector3(0, 0.7, 0), scene
     );
     camera.attachControl(canvas, true);
-    camera.fov = 0.78;
-    camera.lowerRadiusLimit = 8;
-    camera.upperRadiusLimit = 36;
-    camera.lowerBetaLimit = 0.25;
-    camera.upperBetaLimit = Math.PI / 2 + 0.35;
-    camera.wheelPrecision = 50;
-    camera.panningSensibility = 70;
+    camera.lowerRadiusLimit = 4;
+    camera.upperRadiusLimit = 32;
+    camera.lowerBetaLimit = 0.15;
+    camera.upperBetaLimit = Math.PI - 0.15;
+    camera.wheelPrecision = 40;
+    camera.minZ = 0.05;
 
-    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.15, 1, 0.35), scene);
-    hemi.intensity = 0.9;
-    const dir = new BABYLON.DirectionalLight("dir", new BABYLON.Vector3(-0.35, -0.55, -1), scene);
-    dir.position = new BABYLON.Vector3(2, 6, 8);
-    dir.intensity = 0.48;
+    const hemi = new BABYLON.HemisphericLight("hemi", new BABYLON.Vector3(0.1, 1, -0.3), scene);
+    hemi.intensity = 0.95;
+    hemi.groundColor = new BABYLON.Color3(0.45, 0.4, 0.34);
+    const key = new BABYLON.DirectionalLight("key", new BABYLON.Vector3(0.15, -0.35, 1), scene);
+    key.intensity = 0.42;
 
-    const S = 0.46;
     const root = new BABYLON.TransformNode("cat", scene);
+    root.scaling.setAll(0.34);
 
-    const makeMat = function (name, hex) {
-        const mat = new BABYLON.StandardMaterial(name, scene);
-        mat.diffuseColor = BABYLON.Color3.FromHexString(hex);
-        mat.specularColor = new BABYLON.Color3(0.04, 0.04, 0.04);
-        return mat;
+    const mat = (hex) => {
+        const m = new BABYLON.StandardMaterial(hex, scene);
+        m.diffuseColor = BABYLON.Color3.FromHexString(hex);
+        m.specularColor = new BABYLON.Color3(0.04, 0.04, 0.04);
+        return m;
     };
+    const faceM = mat("#FFCC4D");
+    const earM = mat("#F4A3B8");
+    const stripeM = mat("#D9922B");
+    const eyeM = mat("#2A2A2A");
+    const noseM = mat("#F08B5A");
+    const mouthM = mat("#7A5340");
+    const whiskM = mat("#FFF6DC");
 
-    const faceMat = makeMat("face", "#FFCC4D");
-    const sideMat = makeMat("side", "#F0B429");
-    const earInMat = makeMat("earIn", "#E8A23A");
-    const stripeMat = makeMat("stripe", "#C68642");
-    const eyeMat = makeMat("eye", "#1A1A1A");
-    const noseMat = makeMat("nose", "#E07A3D");
-    const mouthMat = makeMat("mouth", "#6B4423");
-    const whiskerMat = makeMat("whisker", "#5C3D28");
-
-    const put = function (x, y, z, mat, w, h, d) {
-        const mesh = BABYLON.MeshBuilder.CreateBox("voxel", {
-            width: S * (w || 1) * 0.92,
-            height: S * (h || 1) * 0.92,
-            depth: S * (d || 1) * 0.92
-        }, scene);
-        mesh.position.set(x * S, y * S, z * S);
-        mesh.material = mat;
-        mesh.parent = root;
-        return mesh;
+    const seen = new Set();
+    const spawn = (material) => {
+        const src = BABYLON.MeshBuilder.CreateBox("src", { size: 0.9 }, scene);
+        src.material = material;
+        src.isVisible = false;
+        src.isPickable = false;
+        return (x, y, z) => {
+            const key = x + "," + y + "," + z;
+            if (seen.has(key)) return;
+            seen.add(key);
+            const v = src.createInstance("v");
+            v.position.set(x, y, z);
+            v.parent = root;
+        };
     };
+    const face = spawn(faceM);
+    const earIn = spawn(earM);
+    const stripe = spawn(stripeM);
+    const eye = spawn(eyeM);
+    const nose = spawn(noseM);
+    const mouth = spawn(mouthM);
+    const whisk = spawn(whiskM);
 
-    for (let y = -5; y <= 5; y++) {
-        for (let x = -6; x <= 6; x++) {
-            const rr = x * x + y * y;
-            if (rr <= 32) {
-                const layers = rr <= 8 ? 3 : rr <= 20 ? 2 : 1;
-                for (let z = 0; z < layers; z++) {
-                    put(x, y, -z, z === 0 ? faceMat : sideMat);
-                }
+    for (let y = -7; y <= 6; y++) {
+        for (let x = -7; x <= 7; x++) {
+            if (x * x + y * y <= 50) {
+                face(x, y, 0);
+                face(x, y, -1);
+                if (x * x + y * y <= 16) face(x, y, 1);
             }
         }
     }
 
-    const ears = [
-        [-5, 6], [-4, 6], [-3, 6], [-2, 6],
-        [-5, 7], [-4, 7], [-3, 7],
-        [-5, 8], [-4, 8],
-        [-5, 9],
-        [5, 6], [4, 6], [3, 6], [2, 6],
-        [5, 7], [4, 7], [3, 7],
-        [5, 8], [4, 8],
-        [5, 9]
-    ];
-    ears.forEach(function (c) {
-        put(c[0], c[1], 0, faceMat);
-        put(c[0], c[1], -1, sideMat);
-    });
-
-    const innerEars = [
-        [-4, 6], [-4, 7], [-5, 7],
-        [4, 6], [4, 7], [5, 7]
-    ];
-    innerEars.forEach(function (c) {
-        put(c[0], c[1], 1, earInMat);
-    });
-
-    const stripes = [
-        [-2, 4], [-2, 5],
-        [0, 3], [0, 4], [0, 5],
-        [2, 4], [2, 5]
-    ];
-    stripes.forEach(function (c) {
-        put(c[0], c[1], 1, stripeMat);
-    });
-
-    const eyes = [
-        [-3, 3], [-2, 3], [-3, 2], [-2, 2],
-        [2, 3], [3, 3], [2, 2], [3, 2]
-    ];
-    eyes.forEach(function (c) {
-        put(c[0], c[1], 1, eyeMat);
-    });
-
-    put(0, 0, 1, noseMat);
-
-    const mouth = [
-        [-2, -1], [0, -1], [2, -1],
-        [-1, -2], [1, -2]
-    ];
-    mouth.forEach(function (c) {
-        put(c[0], c[1], 1, mouthMat);
-    });
-
-    [-1, 0, 1].forEach(function (y) {
-        for (let x = -10; x <= -5; x++) {
-            put(x, y, 1.05, whiskerMat);
+    const addEar = (sign) => {
+        const body = [[5, 2, 5], [6, 2, 6], [7, 3, 6], [8, 3, 6], [9, 4, 6], [10, 4, 5], [11, 5, 5]];
+        const inner = [[6, 3, 4], [7, 4, 5], [8, 4, 5], [9, 5, 5]];
+        for (const [y, a, b] of body) {
+            for (let x = a; x <= b; x++) {
+                face(sign * x, y, 0);
+                face(sign * x, y, -1);
+            }
         }
-        for (let x = 5; x <= 10; x++) {
-            put(x, y, 1.05, whiskerMat);
+        for (const [y, a, b] of inner) {
+            for (let x = a; x <= b; x++) earIn(sign * x, y, -2);
         }
-    });
+    };
+    addEar(-1);
+    addEar(1);
+
+    [[-2, 6], [-2, 5], [-1, 4], [0, 6], [0, 5], [0, 4], [2, 6], [2, 5], [1, 4]]
+        .forEach(([x, y]) => stripe(x, y, -2));
+
+    for (const s of [-1, 1]) {
+        for (let y = 1; y <= 3; y++) {
+            eye(s * 2, y, -2);
+            eye(s * 3, y, -2);
+        }
+    }
+
+    nose(0, 0, -2);
+    nose(-1, -1, -2);
+    nose(0, -1, -3);
+    nose(1, -1, -2);
+
+    [[-2, -2], [2, -2], [-3, -3], [-1, -3], [1, -3], [3, -3], [-2, -4], [0, -4], [2, -4]]
+        .forEach(([x, y]) => mouth(x, y, -2));
+
+    const line = (x0, y0, x1, y1) => {
+        const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (let i = 0; i <= n; i++) {
+            const t = i / n;
+            whisk(Math.round(x0 + (x1 - x0) * t), Math.round(y0 + (y1 - y0) * t), -2);
+        }
+    };
+    line(-7, 1, -13, 3);
+    line(-7, -1, -13, -1);
+    line(-6, -3, -13, -5);
+    line(7, 1, 13, 3);
+    line(7, -1, 13, -1);
+    line(6, -3, 13, -5);
 
     return scene;
 };

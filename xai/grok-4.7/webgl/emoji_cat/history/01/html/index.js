@@ -1,153 +1,207 @@
-const canvas = document.getElementById("gl");
-const gl = canvas.getContext("webgl2", { antialias: true });
-const prog = gl.createProgram();
-for (const [type, src] of [[gl.VERTEX_SHADER, `#version 300 es
-layout(location=0) in vec3 aP;
-layout(location=1) in vec3 aN;
-layout(location=2) in vec3 aC;
-uniform mat4 uV, uP;
-out vec3 vN, vW, vC;
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: true });
+canvas.style.touchAction = 'none';
+
+const vs = `#version 300 es
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNrm;
+uniform mat4 uMVP, uM;
+out vec3 vN, vW;
 void main() {
-  vW = aP; vN = aN; vC = aC;
-  gl_Position = uP * uV * vec4(aP, 1.0);
-}`], [gl.FRAGMENT_SHADER, `#version 300 es
+  vW = (uM * vec4(aPos, 1.0)).xyz;
+  vN = mat3(uM) * aNrm;
+  gl_Position = uMVP * vec4(aPos, 1.0);
+}`;
+const fs = `#version 300 es
 precision mediump float;
-in vec3 vN, vW, vC;
-uniform vec3 uEye;
-out vec4 o;
+in vec3 vN, vW;
+uniform vec3 uCol, uEye;
+uniform float uSpec;
+out vec4 frag;
 void main() {
-  vec3 N = normalize(vN);
-  vec3 V = normalize(uEye - vW);
-  if (dot(N, V) < 0.0) N = -N;
-  vec3 L = normalize(vec3(0.4, 0.85, 0.5));
-  float d = max(dot(N, L), 0.0);
-  float s = pow(max(dot(normalize(L + V), N), 0.0), 36.0);
-  o = vec4(vC * (0.3 + d * 0.72) + s * vec3(0.5), 1.0);
-}`]]) {
-  const sh = gl.createShader(type);
-  gl.shaderSource(sh, src);
-  gl.compileShader(sh);
-  gl.attachShader(prog, sh);
+  vec3 n = normalize(vN);
+  vec3 l = normalize(vec3(0.4, 0.85, 0.5));
+  float d = max(dot(n, l), 0.0);
+  float fill = max(dot(n, normalize(vec3(-0.45, 0.2, 0.55))), 0.0);
+  float s = pow(max(dot(normalize(uEye - vW), reflect(-l, n)), 0.0), 42.0) * uSpec;
+  frag = vec4(uCol * (0.24 + 0.66 * d + 0.16 * fill) + vec3(1.0, 0.98, 0.92) * s, 1.0);
+}`;
+
+function shader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
 }
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
 gl.linkProgram(prog);
 gl.useProgram(prog);
-const uV = gl.getUniformLocation(prog, "uV");
-const uP = gl.getUniformLocation(prog, "uP");
-const uEye = gl.getUniformLocation(prog, "uEye");
-const pos = [], nor = [], col = [];
-const push = (p, n, c) => { pos.push(...p); nor.push(...n); col.push(...c); };
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const nr = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
-const tri = (a, b, c, k) => {
-  const n = nr(cr(sub(b, a), sub(c, a)));
-  push(a, n, k); push(b, n, k); push(c, n, k);
+const uMVP = gl.getUniformLocation(prog, 'uMVP');
+const uM = gl.getUniformLocation(prog, 'uM');
+const uCol = gl.getUniformLocation(prog, 'uCol');
+const uEye = gl.getUniformLocation(prog, 'uEye');
+const uSpec = gl.getUniformLocation(prog, 'uSpec');
+
+const I = () => Float32Array.of(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+const mul = (a, b) => {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
 };
-function sphere(cx, cy, cz, rx, ry, rz, k, seg = 12, ring = 8) {
-  for (let i = 0; i < ring; i++) {
-    const t0 = i / ring * Math.PI, t1 = (i + 1) / ring * Math.PI;
-    for (let j = 0; j < seg; j++) {
-      const p0 = j / seg * 6.2832, p1 = (j + 1) / seg * 6.2832;
-      const v = (t, p) => [cx + rx * Math.sin(t) * Math.cos(p), cy + ry * Math.cos(t), cz + rz * Math.sin(t) * Math.sin(p)];
-      const n = (t, p) => nr([Math.sin(t) * Math.cos(p) / rx, Math.cos(t) / ry, Math.sin(t) * Math.sin(p) / rz]);
-      const A = v(t0, p0), B = v(t1, p0), C = v(t1, p1), D = v(t0, p1);
-      push(A, n(t0, p0), k); push(B, n(t1, p0), k); push(C, n(t1, p1), k);
-      push(A, n(t0, p0), k); push(C, n(t1, p1), k); push(D, n(t0, p1), k);
+const T = (x, y, z) => { const m = I(); m[12] = x; m[13] = y; m[14] = z; return m; };
+const S = (x, y, z) => { const m = I(); m[0] = x; m[5] = y; m[10] = z; return m; };
+const Rx = (a) => { const c = Math.cos(a), s = Math.sin(a), m = I(); m[5] = c; m[6] = s; m[9] = -s; m[10] = c; return m; };
+const Ry = (a) => { const c = Math.cos(a), s = Math.sin(a), m = I(); m[0] = c; m[2] = -s; m[8] = s; m[10] = c; return m; };
+const Rz = (a) => { const c = Math.cos(a), s = Math.sin(a), m = I(); m[0] = c; m[1] = s; m[4] = -s; m[5] = c; return m; };
+
+function upload(p, n, ix) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const buf = (data, loc) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  };
+  buf(p, 0); buf(n, 1);
+  const ib = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+  return { vao, n: ix.length };
+}
+function makeSphere(st, sl) {
+  const p = [], n = [], ix = [];
+  for (let y = 0; y <= st; y++) {
+    const v = y / st * Math.PI, cv = Math.cos(v), sv = Math.sin(v);
+    for (let x = 0; x <= sl; x++) {
+      const u = x / sl * Math.PI * 2;
+      const nx = sv * Math.cos(u), ny = cv, nz = sv * Math.sin(u);
+      n.push(nx, ny, nz); p.push(nx, ny, nz);
     }
   }
-}
-function cone(base, tip, rad, k) {
-  const axis = nr(sub(tip, base));
-  const x = nr(cr(axis, Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
-  const y = nr(cr(axis, x)), ring = [];
-  for (let i = 0; i < 3; i++) {
-    const a = i / 3 * 6.2832;
-    ring.push([
-      base[0] + (x[0] * Math.cos(a) + y[0] * Math.sin(a)) * rad,
-      base[1] + (x[1] * Math.cos(a) + y[1] * Math.sin(a)) * rad,
-      base[2] + (x[2] * Math.cos(a) + y[2] * Math.sin(a)) * rad
-    ]);
+  const row = sl + 1;
+  for (let y = 0; y < st; y++) for (let x = 0; x < sl; x++) {
+    const a = y * row + x, b = a + row;
+    ix.push(a, b, a + 1, a + 1, b, b + 1);
   }
-  for (let i = 0; i < 3; i++) {
-    tri(ring[i], ring[(i + 1) % 3], tip, k);
-    tri(ring[(i + 1) % 3], ring[i], base, k);
+  return upload(p, n, ix);
+}
+function makeCone(seg) {
+  const p = [0, 1, 0], n = [0, 1, 0], ix = [];
+  for (let i = 0; i <= seg; i++) {
+    const a = i / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+    const L = Math.hypot(c, 0.5, s);
+    p.push(c, 0, s); n.push(c / L, 0.5 / L, s / L);
   }
-}
-function box(c, s, k, ay = 0, az = 0) {
-  const cy = Math.cos(ay), sy = Math.sin(ay), cz = Math.cos(az), sz = Math.sin(az);
-  const R = (p) => {
-    const x = p[0] * cz - p[1] * sz, y = p[0] * sz + p[1] * cz, z = p[2];
-    return [c[0] + x * cy + z * sy, c[1] + y, c[2] - x * sy + z * cy];
-  };
-  const [hx, hy, hz] = s;
-  const v = [[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]].map(R);
-  for (const q of [[4,5,6,7],[1,0,3,2],[0,4,7,3],[5,1,2,6],[3,7,6,2],[0,1,5,4]]) {
-    tri(v[q[0]], v[q[1]], v[q[2]], k);
-    tri(v[q[0]], v[q[2]], v[q[3]], k);
+  const base = p.length / 3;
+  p.push(0, 0, 0); n.push(0, -1, 0);
+  for (let i = 0; i <= seg; i++) {
+    const a = i / seg * Math.PI * 2;
+    p.push(Math.cos(a), 0, Math.sin(a)); n.push(0, -1, 0);
   }
+  for (let i = 0; i < seg; i++) {
+    ix.push(0, i + 1, i + 2, base, base + 2 + i, base + 1 + i);
+  }
+  return upload(p, n, ix);
 }
-const Y = [1, 0.8, 0.12], O = [0.95, 0.42, 0.06], P = [1, 0.45, 0.55], K = [0.05, 0.04, 0.04], W = [1, 1, 1];
-sphere(0, 0, 0, 1, 0.98, 0.9, Y, 18, 12);
-cone([-0.55, 0.62, -0.02], [-0.72, 1.26, 0], 0.36, Y);
-cone([0.55, 0.62, -0.02], [0.72, 1.26, 0], 0.36, Y);
-cone([-0.52, 0.72, 0.12], [-0.64, 1.1, 0.16], 0.16, P);
-cone([0.52, 0.72, 0.12], [0.64, 1.1, 0.16], 0.16, P);
-box([0, 0.55, 0.78], [0.045, 0.2, 0.035], O);
-box([-0.15, 0.52, 0.74], [0.04, 0.16, 0.03], O, 0, 0.4);
-box([0.15, 0.52, 0.74], [0.04, 0.16, 0.03], O, 0, -0.4);
-sphere(-0.32, 0.08, 0.78, 0.15, 0.19, 0.09, K, 10, 8);
-sphere(0.32, 0.08, 0.78, 0.15, 0.19, 0.09, K, 10, 8);
-sphere(-0.24, 0.16, 0.86, 0.04, 0.04, 0.025, W, 6, 4);
-sphere(0.4, 0.16, 0.86, 0.04, 0.04, 0.025, W, 6, 4);
-cone([0, -0.12, 0.8], [0, -0.26, 0.98], 0.09, P);
-for (let i = 0; i <= 10; i++) {
-  const t = i / 10 * Math.PI;
-  sphere(Math.cos(t) * 0.32, -0.46 + Math.sin(t) * 0.1, 0.82, 0.038, 0.03, 0.028, K, 5, 3);
+function makeBox() {
+  const faces = [
+    [[1, 0, 0], [1, -1, -1], [1, -1, 1], [1, 1, 1], [1, 1, -1]],
+    [[-1, 0, 0], [-1, -1, 1], [-1, -1, -1], [-1, 1, -1], [-1, 1, 1]],
+    [[0, 1, 0], [-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]],
+    [[0, -1, 0], [-1, -1, 1], [1, -1, 1], [1, -1, -1], [-1, -1, -1]],
+    [[0, 0, 1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]],
+    [[0, 0, -1], [1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]]
+  ];
+  const p = [], n = [], ix = [];
+  faces.forEach((f, i) => {
+    for (let k = 1; k <= 4; k++) { p.push(...f[k]); n.push(...f[0]); }
+    const o = i * 4;
+    ix.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  });
+  return upload(p, n, ix);
 }
-for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
-  box([s * 0.84, -0.14 - i * 0.02, 0.66], [0.36, 0.012, 0.012], K, s * 0.2, s * (i - 1) * 0.16);
+
+const sph = makeSphere(12, 16), cone = makeCone(12), box = makeBox();
+const Y = [1, 0.78, 0.18], P = [1, 0.55, 0.68], O = [0.95, 0.42, 0.08];
+const parts = [];
+const add = (mesh, col, m, spec) => parts.push({ mesh, col, m, spec });
+add(sph, Y, I(), 0.22);
+for (const s of [-1, 1]) {
+  const R = Rz(s * -0.55);
+  add(cone, Y, mul(T(s * 0.46, 0.66, -0.02), mul(R, S(0.4, 0.58, 0.2))), 0.18);
+  add(cone, P, mul(T(s * 0.46, 0.76, 0.07), mul(R, S(0.2, 0.3, 0.08))), 0.2);
+  add(sph, [0.04, 0.04, 0.05], mul(T(s * 0.32, 0.08, 0.78), S(0.18, 0.2, 0.15)), 0.95);
+  add(sph, [1, 1, 1], mul(T(s * 0.38, 0.16, 0.9), S(0.05, 0.05, 0.035)), 0.2);
 }
-for (const [loc, data] of [[0, pos], [1, nor], [2, col]]) {
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+add(sph, P, mul(T(0, -0.16, 0.9), S(0.11, 0.08, 0.08)), 0.4);
+[[0, 0.52, 0.2, 0], [-0.2, 0.45, 0.14, 0.5], [0.2, 0.45, 0.14, -0.5]].forEach(([x, y, sy, rz]) => {
+  const z = Math.sqrt(Math.max(0.15, 1 - x * x - y * y)) * 0.97;
+  add(box, O, mul(T(x, y, z), mul(Rz(rz), mul(Rx(-0.5), S(0.045, sy, 0.028)))), 0.15);
+});
+for (let i = -4; i <= 4; i++) {
+  const t = i / 4, x = t * 0.36, y = -0.32 - 0.15 * (1 - t * t);
+  const z = Math.sqrt(Math.max(0.08, 1 - x * x - y * y)) * 0.98;
+  add(box, [0.4, 0.14, 0.12], mul(T(x, y, z), mul(Rz(-t * 0.35), S(0.05, 0.02, 0.03))), 0.08);
 }
-gl.enable(gl.DEPTH_TEST);
-let yaw = 0.18, pitch = 0.08, dist = 3.35, down = false, lx = 0, ly = 0;
-canvas.addEventListener("pointerdown", (e) => { down = true; lx = e.clientX; ly = e.clientY; });
-addEventListener("pointerup", () => { down = false; });
-addEventListener("pointermove", (e) => {
-  if (!down) return;
+for (const s of [-1, 1]) for (let i = -1; i <= 1; i++) {
+  const y = -0.05 + i * 0.12;
+  add(box, [0.28, 0.14, 0.08], mul(T(s * 0.98, y, 0.62), mul(Rz(s * i * 0.2), S(0.4, 0.012, 0.012))), 0.05);
+}
+
+let yaw = 0.35, pitch = 0.16, dist = 3.9, drag = false, lx = 0, ly = 0;
+canvas.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => { drag = false; });
+canvas.addEventListener('pointermove', (e) => {
+  if (!drag) return;
   yaw += (e.clientX - lx) * 0.01;
-  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - ly) * 0.01));
+  pitch = Math.max(-1.15, Math.min(1.15, pitch + (e.clientY - ly) * 0.01));
   lx = e.clientX; ly = e.clientY;
 });
-canvas.addEventListener("wheel", (e) => {
-  dist = Math.max(1.8, Math.min(8, dist + Math.sign(e.deltaY) * 0.16));
+canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
+  dist = Math.max(2.1, Math.min(9, dist * (e.deltaY > 0 ? 1.08 : 0.92)));
 }, { passive: false });
+
+gl.enable(gl.DEPTH_TEST);
+gl.clearColor(0.55, 0.74, 0.9, 1);
 function frame() {
-  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const W = Math.max(1, w * dpr | 0), H = Math.max(1, h * dpr | 0);
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = Math.max(1, w * dpr), H = Math.max(1, h * dpr);
   if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
   gl.viewport(0, 0, W, H);
-  gl.clearColor(0.58, 0.76, 0.95, 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  const aspect = W / H, fit = dist * Math.max(1, 1 / aspect);
-  const cp = Math.cos(pitch), eye = [Math.sin(yaw) * cp * fit, Math.sin(pitch) * fit, Math.cos(yaw) * cp * fit];
-  const f = nr([-eye[0], -eye[1], -eye[2]]), s = nr(cr(f, [0, 1, 0])), u = cr(s, f);
-  const t = 1 / Math.tan(0.4), n = 0.1, far = 30;
-  gl.uniformMatrix4fv(uV, false, new Float32Array([
-    s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0,
-    -(s[0] * eye[0] + s[1] * eye[1] + s[2] * eye[2]),
-    -(u[0] * eye[0] + u[1] * eye[1] + u[2] * eye[2]),
-    f[0] * eye[0] + f[1] * eye[1] + f[2] * eye[2], 1
-  ]));
-  gl.uniformMatrix4fv(uP, false, new Float32Array([t / aspect, 0, 0, 0, 0, t, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0]));
+  const aspect = W / H;
+  const fov = aspect < 1 ? 2 * Math.atan(Math.tan(0.37) / aspect) : 0.74;
+  const t = 1 / Math.tan(fov / 2), P = new Float32Array(16);
+  P[0] = t / aspect; P[5] = t; P[10] = -1.002; P[11] = -1; P[14] = -0.2002;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const eye = [sy * cp * dist, sp * dist, cy * cp * dist];
+  let fx = -eye[0], fy = -eye[1], fz = -eye[2], fl = Math.hypot(fx, fy, fz);
+  fx /= fl; fy /= fl; fz /= fl;
+  let sx = -fz, sz = fx, sl = Math.hypot(sx, sz) || 1; sx /= sl; sz /= sl;
+  const ux = -sz * fy, uy = sz * fx - sx * fz, uz = sx * fy;
+  const V = new Float32Array(16);
+  V[0] = sx; V[1] = ux; V[2] = -fx; V[4] = 0; V[5] = uy; V[6] = -fy;
+  V[8] = sz; V[9] = uz; V[10] = -fz; V[15] = 1;
+  V[12] = -(sx * eye[0] + sz * eye[2]);
+  V[13] = -(ux * eye[0] + uy * eye[1] + uz * eye[2]);
+  V[14] = fx * eye[0] + fy * eye[1] + fz * eye[2];
+  const VP = mul(P, V);
   gl.uniform3fv(uEye, eye);
-  gl.drawArrays(gl.TRIANGLES, 0, pos.length / 3);
+  for (const part of parts) {
+    gl.uniformMatrix4fv(uM, false, part.m);
+    gl.uniformMatrix4fv(uMVP, false, mul(VP, part.m));
+    gl.uniform3fv(uCol, part.col);
+    gl.uniform1f(uSpec, part.spec);
+    gl.bindVertexArray(part.mesh.vao);
+    gl.drawElements(gl.TRIANGLES, part.mesh.n, gl.UNSIGNED_SHORT, 0);
+  }
   requestAnimationFrame(frame);
 }
-frame();
+requestAnimationFrame(frame);
