@@ -4,7 +4,7 @@
 
 <a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylonjs/car/history/01/html/index.html"><img src="history/01/screenshot/screenshot.jpg" alt="丸いヘッドライトの青い車" width="320" height="320"></a>
 
-[デモを開く](https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylonjs/car/history/01/html/index.html) · [JavaScript](history/01/html/index.js) · [HTML](history/01/html/index.html) · [three.js 版](../../threejs/car/README.md) · [自動車の一覧](../../../../tag/model/car/README.md)
+[デモを開く](https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylonjs/car/history/01/html/index.html) · [JavaScript](history/01/html/index.js) · [HTML](history/01/html/index.html) · [Babylon Lite 版](../../babylon-lite/car/README.md) · [three.js 版](../../threejs/car/README.md) · [PlayCanvas 版](../../playcanvas/car/README.md) · [Rhodonite 版](../../rhodonite/car/README.md) · [WebGL 2 版](../../webgl/car/README.md) · [WebGPU 版](../../webgpu/car/README.md) · [自動車の一覧](../../../../tag/model/car/README.md)
 
 丸みを帯びた青いボディと直線的な窓枠を組み合わせた車です。前後に張り出したバンパーと、黒いホイールの奥に見える赤いブレーキキャリパーが特徴です。生成時の配置を残しているため、バンパーと車体の間には隙間があります。
 

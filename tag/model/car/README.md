@@ -232,10 +232,50 @@
 </tr>
 </table>
 
+### MAI Code 2 + Babylon Lite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylon-lite/car/history/01/html/index.html" title="[Babylon Lite][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylon-lite/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### MAI Code 2 + three.js
 
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/html/index.html" title="[three.js][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### MAI Code 2 + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/playcanvas/car/history/01/html/index.html" title="[PlayCanvas][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/playcanvas/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### MAI Code 2 + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/rhodonite/car/history/01/html/index.html" title="[Rhodonite][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/rhodonite/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### MAI Code 2 + WebGL 2
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/webgl/car/history/01/html/index.html" title="[WebGL 2][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/webgl/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### MAI Code 2 + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/webgpu/car/history/01/html/index.html" title="[WebGPU][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/webgpu/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
