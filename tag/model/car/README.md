@@ -120,11 +120,51 @@
 </tr>
 </table>
 
+### Grok 4.7 + Babylon Lite（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylon-lite/car/history/01/html/index.html" title="[Babylon Lite][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylon-lite/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Grok 4.7 + three.js（medium）
 
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/html/index.html" title="[three.js][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok 4.7 + PlayCanvas（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/playcanvas/car/history/01/html/index.html" title="[PlayCanvas][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/playcanvas/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok 4.7 + Rhodonite（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/rhodonite/car/history/01/html/index.html" title="[Rhodonite][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/rhodonite/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok 4.7 + WebGL 2（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgl/car/history/01/html/index.html" title="[WebGL 2][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgl/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok 4.7 + WebGPU（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgpu/car/history/01/html/index.html" title="[WebGPU][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/webgpu/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
