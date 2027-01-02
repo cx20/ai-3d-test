@@ -136,11 +136,51 @@
 </tr>
 </table>
 
+### Gemini 4 Neon + Babylon Lite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/babylon-lite/car/history/01/html/index.html" title="[Babylon Lite][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/babylon-lite/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
 ### Gemini 4 Neon + three.js
 
 <table>
 <tr>
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/html/index.html" title="[three.js][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + PlayCanvas
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/playcanvas/car/history/01/html/index.html" title="[PlayCanvas][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/playcanvas/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + Rhodonite
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/rhodonite/car/history/01/html/index.html" title="[Rhodonite][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/rhodonite/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + WebGL 2
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgl/car/history/01/html/index.html" title="[WebGL 2][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgl/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + WebGPU
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgpu/car/history/01/html/index.html" title="[WebGPU][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/webgpu/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
 
