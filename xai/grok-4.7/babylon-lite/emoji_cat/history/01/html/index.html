@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok 4.7 (medium) + Babylon Lite | Emoji Cat No.01</title>
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
+  </style>
+  <script type="importmap">
+    { "imports": { "@babylonjs/lite": "../../../../../../../lib/babylon-lite/1.48.0/lite.min.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="app" aria-label="猫の顔の絵文字。ドラッグで回転、ホイールでズームできます。"></canvas>
+  <script type="module">
+    const fail = () => {
+      document.body.textContent = "WebGPU を利用できません。対応ブラウザで HTTPS または localhost から開いてください。";
+    };
+    if (navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null)) {
+      await import("./index.js");
+    } else {
+      fail();
+    }
+  </script>
+</body>
+</html>
