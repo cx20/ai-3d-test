@@ -4,7 +4,7 @@
 
 <a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/html/index.html"><img src="history/01/screenshot/screenshot.jpg" alt="銀色のスポークが光る赤い車" width="320" height="320"></a>
 
-[デモを開く](https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/html/index.html) · [JavaScript](history/01/html/index.js) · [HTML](history/01/html/index.html) · [Babylon.js 版](../../babylonjs/car/README.md) · [自動車の一覧](../../../../tag/model/car/README.md)
+[デモを開く](https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/html/index.html) · [JavaScript](history/01/html/index.js) · [HTML](history/01/html/index.html) · [Babylon.js 版](../../babylonjs/car/README.md) · [Babylon Lite 版](../../babylon-lite/car/README.md) · [PlayCanvas 版](../../playcanvas/car/README.md) · [Rhodonite 版](../../rhodonite/car/README.md) · [WebGL 2 版](../../webgl/car/README.md) · [WebGPU 版](../../webgpu/car/README.md) · [自動車の一覧](../../../../tag/model/car/README.md)
 
 横長のヘッドライトと銀色のスポークが目を引く赤い車です。横に回すと平らなルーフとボンネットが見えます。生成時の形状を残しているため、ボンネットと車体の間には隙間があります。
 
