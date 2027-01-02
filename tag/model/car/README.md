@@ -143,3 +143,19 @@
 <td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/html/index.html" title="[three.js][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### MAI Code 2 + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylonjs/car/history/01/html/index.html" title="[Babylon.js][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/babylonjs/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### MAI Code 2 + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/html/index.html" title="[three.js][MAI Code 2] Car No.1"><img src="https://cx20.github.io/ai-3d-test/microsoft/mai-code-2/threejs/car/history/01/screenshot/screenshot.jpg" alt="MAI Code 2 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
