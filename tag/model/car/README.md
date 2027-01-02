@@ -127,3 +127,19 @@
 <td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/html/index.html" title="[three.js][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Gemini 4 Neon + Babylon.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/babylonjs/car/history/01/html/index.html" title="[Babylon.js][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/babylonjs/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Gemini 4 Neon + three.js
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/html/index.html" title="[three.js][Gemini 4 Neon] Car No.1"><img src="https://cx20.github.io/ai-3d-test/google/gemini-4-neon/threejs/car/history/01/screenshot/screenshot.jpg" alt="Gemini 4 Neon Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
