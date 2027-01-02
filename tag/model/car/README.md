@@ -111,3 +111,19 @@
 <td><a href="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/car/history/01/html/index.html" title="[WebGPU][Claude Opus 5.6] Car No.1"><img src="https://cx20.github.io/ai-3d-test/anthropic/claude-opus-5.6/webgpu/car/history/01/screenshot/screenshot.jpg" alt="Claude Opus 5.6 Car No.1" width="160" height="160"></a></td>
 </tr>
 </table>
+
+### Grok 4.7 + Babylon.js（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/car/history/01/html/index.html" title="[Babylon.js][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/babylonjs/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
+
+### Grok 4.7 + three.js（medium）
+
+<table>
+<tr>
+<td><a href="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/html/index.html" title="[three.js][Grok 4.7] Car No.1"><img src="https://cx20.github.io/ai-3d-test/xai/grok-4.7/threejs/car/history/01/screenshot/screenshot.jpg" alt="Grok 4.7 Car No.1" width="160" height="160"></a></td>
+</tr>
+</table>
